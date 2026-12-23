@@ -43,17 +43,20 @@ to look different from what the model learned.
    alarm if they differ too much.
 
 ```mermaid
-flowchart LR
+flowchart TD
     CSV[CSV replay] --> T[Kafka: transactions]
     T --> S[Scorer]
     S <--> R[(Redis: card history)]
-    S --> K[Kafka: scored]
     S --> D[Kafka: bad messages]
-    K --> W[Writer] --> P[(PostgreSQL)]
+    S --> K[Kafka: scored]
+    K --> W[Writer]
+    W --> P[(PostgreSQL)]
     P <--> B[Review dashboard]
     P --> M[Drift monitor]
-    S & W & M -. metrics .-> G[Prometheus and Grafana]
 ```
+
+The scorer, writer, drift monitor and API also send their measurements to Prometheus,
+and Grafana shows them.
 
 Three design choices matter most:
 

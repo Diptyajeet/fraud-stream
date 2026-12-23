@@ -40,7 +40,7 @@ project, on the Phase 7 laptop with Docker limited to 4 GB.
 | Scores and features inside Docker | Exactly equal to offline |
 | API and stream, same transaction | Same score |
 | No `.env`, or no data | Stops and says what to do |
-| CI's test step, in a Linux container | 210 passed, 6 skipped (they need the data) |
+| First CI run on GitHub | 215 passed, 6 skipped (they need the data) |
 
 The model trained in Docker has a validation PR-AUC of 0.9774. The one trained on Windows
 has 0.9780, and flags 124 transactions in the demo week instead of 132. The settings are
@@ -48,6 +48,5 @@ the same, so the platform is the likely cause, but I did not test that. The READ
 the Windows model.
 
 ## Limitations
-- The CI file has not run on GitHub yet. Its steps were run separately here.
 - Only Windows with Docker Desktop was tested. macOS and Linux were not.
 - Containers do not back up their data.

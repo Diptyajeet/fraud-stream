@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: No data, secrets or models are committed
         run: |
           bad=$(git ls-files | grep -E '^(data|models|mlruns)/|(^|/)\.env$|\.(csv|parquet|joblib|db)$' || true)
           if [ -n "$bad" ]; then echo "Must not be committed:"; echo "$bad"; exit 1; fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
