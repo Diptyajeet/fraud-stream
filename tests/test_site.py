@@ -84,6 +84,37 @@ def test_review_and_undo_keep_the_whole_trail(client, database):
     assert client.post("/api/alerts/none/review", json={"verdict": "fraud"}).status_code == 404
 
 
+def test_alert_shows_reasons_and_a_review_survives_a_restart(client, database):
+    write(database, [result(1), result(2, flagged=False)])
+    assert client.get("/api/alerts").json()["items"][0]["reasons"] == [
+        "Amount of 100.00", "First transaction seen on this card",
+    ]
+    client.post("/api/alerts/t01/review", json={"verdict": "fraud"})
+    app = create_app(lambda: Scorer(FakeModel(), "test/1", MemoryStore(), FakeExplainer()))
+    with TestClient(app, base_url="http://127.0.0.1") as again:
+        assert again.get("/api/alerts/t01").json()["verdict"] == "fraud"
+
+
+def test_sorting_continues_across_pages(client, database):
+    write(database, [result(i, amt=500.0 - i) for i in range(22)])
+    def ids(order, page):
+        reply = client.get(f"/api/alerts?order={order}&page={page}").json()
+        return [a["trans_num"] for a in reply["items"]]
+
+    down = [f"t{i:02d}" for i in range(21, -1, -1)]
+    assert ids("score", 1) + ids("score", 2) == down
+    assert ids("newest", 1) + ids("newest", 2) == down
+    assert ids("amount", 1) + ids("amount", 2) == down[::-1]
+
+
+def test_alert_without_reasons_can_still_be_opened(client, database):
+    old = result(1, model_version="test/0")
+    del old["reasons"]  # saved by a scorer from before reasons existed
+    write(database, [old])
+    assert client.get("/api/alerts").json()["items"][0]["reasons"] == []
+    assert client.get("/api/alerts/t01").json()["effects"] == []
+
+
 def test_databases_from_before_undo_are_upgraded(database):
     from streaming.database import connect
 

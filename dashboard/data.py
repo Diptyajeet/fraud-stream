@@ -1,4 +1,4 @@
-"""Read alerts and save reviews. The website and the dashboard show only what this returns."""
+"""Read alerts and save reviews. The website shows only what this returns."""
 
 import psycopg
 from psycopg.rows import dict_row

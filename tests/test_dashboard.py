@@ -1,7 +1,6 @@
-"""The review page, using a real but temporary PostgreSQL database."""
+"""Alert queries and reviews, using a real but temporary PostgreSQL database."""
 
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from dashboard.data import count_alerts, load_alerts, save_review
 from streaming.writer import write
@@ -21,33 +20,6 @@ def result(i, flagged=True, **changes):
 
 def verdicts(database):
     return database.execute("SELECT trans_num, verdict FROM reviews ORDER BY id").fetchall()
-
-
-def open_page():
-    page = AppTest.from_file("../dashboard/app.py", default_timeout=30).run()
-    assert not page.exception
-    return page
-
-
-def text(page):
-    return "\n".join(m.value for m in page.markdown)
-
-
-def test_alert_shows_reasons_and_saves_a_review_that_survives_reload(database):
-    write(database, [result(1), result(2, flagged=False)])
-    page = open_page()
-    assert "Amount of 100.00" in text(page)
-    assert "First transaction seen on this card" in text(page)
-    assert "**1** to review" in text(page)
-
-    page.button(key="fraud:t01").click().run()
-    assert not page.exception
-    assert verdicts(database) == [("t01", "fraud")]
-    assert "**0** to review" in text(page)
-
-    again = open_page()  # a new browser session
-    assert "**1** reviewed (1 marked as fraud)" in text(again)
-    assert not [b for b in again.button if b.key and "t01" in b.key]
 
 
 def test_changing_a_verdict_keeps_the_earlier_one(database):
@@ -73,31 +45,3 @@ def test_only_flagged_alerts_and_no_full_card_id_are_loaded(database):
     assert [a["trans_num"] for a in alerts] == ["t01"]
     assert alerts[0]["card"] == "abababab"
     assert "features" not in alerts[0]
-
-
-def test_sorting_and_pages(database):
-    write(database, [result(i) for i in range(12)])
-    page = open_page()
-    first = [b.key for b in page.button if b.key and b.key.startswith("fraud:")]
-    assert first == [f"fraud:t{i:02d}" for i in range(11, 1, -1)]
-    next(b for b in page.button if b.label == "Next").click().run()
-    second = [b.key for b in page.button if b.key and b.key.startswith("fraud:")]
-    assert second == ["fraud:t01", "fraud:t00"]
-    # Emptying the last page must not leave the reviewer on a page that is gone.
-    page.button(key="fraud:t01").click().run()
-    page.button(key="fraud:t00").click().run()
-    assert not page.exception
-    assert len([b for b in page.button if b.key and b.key.startswith("fraud:")]) == 10
-
-
-def test_score_is_never_shown_as_certain(database):
-    write(database, [result(1, score=0.99999), result(2, score=0.9871)])
-    captions = " ".join(c.value for c in open_page().caption)
-    assert "over 99.9%" in captions and "98.7%" in captions and "100" not in captions
-
-
-def test_alert_without_reasons_does_not_break_the_page(database):
-    old = result(1)
-    del old["reasons"]  # saved by a scorer from before reasons existed
-    write(database, [old])
-    assert "No reasons stored" in text(open_page())

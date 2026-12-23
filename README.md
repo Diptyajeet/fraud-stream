@@ -126,7 +126,6 @@ week. Later starts take under a minute. When you see `Demo week sent`, open:
 | **Website** | http://127.0.0.1:8001 |
 | API reference | http://127.0.0.1:8001/docs |
 | System measurements (Grafana) | http://127.0.0.1:3000 |
-| Earlier review page (Streamlit) | http://127.0.0.1:8501 |
 
 To send more transactions, in a second terminal:
 
@@ -239,7 +238,7 @@ not fully independent. [Details](docs/phase6.md)
 | [`streaming/`](streaming) | Producer, scorer and database writer |
 | [`web/`](web) | The website |
 | [`api/`](api) | Serves the website and scores transactions over HTTP |
-| [`dashboard/`](dashboard) | Alert queries, and the earlier review page |
+| [`dashboard/`](dashboard) | Database queries behind the website |
 | [`monitoring/`](monitoring) | Drift checks, alert rules, Grafana dashboard |
 | [`benchmarks/`](benchmarks) | Load test and its results |
 | [`tests/`](tests) | Automated tests |

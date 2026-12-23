@@ -110,7 +110,7 @@ def demo() -> None:
     kafka.ensure_topics()
     send_all(replay[replay["unix_time"] >= start].head(DEMO_COUNT))
     client.set("demo", "sent")
-    print("Demo week sent. Alerts: http://127.0.0.1:8501")
+    print("Demo week sent. Open http://127.0.0.1:8001")
 
 
 if __name__ == "__main__":

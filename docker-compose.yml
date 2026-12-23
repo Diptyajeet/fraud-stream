@@ -65,19 +65,6 @@ services:
       timeout: 5s
       start_period: 60s
 
-  dashboard:
-    <<: *service
-    command: >
-      streamlit run /app/dashboard/app.py --server.address 0.0.0.0 --server.port 8501
-      --server.headless true --client.toolbarMode minimal --browser.gatherUsageStats false
-    ports: ["127.0.0.1:8501:8501"]
-    mem_limit: 512m
-    healthcheck:
-      test: python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health')"
-      interval: 10s
-      timeout: 5s
-      start_period: 30s
-
   # Replays one week of transactions the first time, then exits.
   demo:
     <<: *service

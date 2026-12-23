@@ -1,5 +1,7 @@
 # Phase 8: packaging
 
+> The separate dashboard service was removed in [Phase 9](phase9.md). The API serves the website.
+
 The data is **simulated**. How to run everything is in the [README](../README.md).
 
 ## What happens on `docker compose up`

@@ -103,6 +103,21 @@ test("filters, pages and the Back button", async ({ page }) => {
   await expect(page.getByRole("article")).toBeHidden();
 });
 
+test("reviewing the last alert on the last page goes back a page", async ({ page }) => {
+  await visit(page, "alerts");
+  await page.getByLabel("Minimum amount").fill("240"); // 21 alerts: one on page 2
+  await expect(page.getByRole("button", { name: "To review 21" })).toBeVisible();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByText("Page 2 of 2")).toBeVisible();
+  await expect(page.locator("main li a")).toHaveCount(1);
+  await page.locator("main li a").click();
+  await page.getByRole("article").getByRole("button", { name: "Not fraud" }).click();
+  await expect(page.getByText("Page 1 of 1")).toBeVisible();
+  await expect(page.locator("main li a")).toHaveCount(20);
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("article")).toContainText("Undone");
+});
+
 test("examples and changes give a new score", async ({ page }) => {
   await visit(page, "try");
   const score = page.locator("p.text-5xl");

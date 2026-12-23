@@ -96,6 +96,7 @@ export function ScoreMeter({ score, threshold }: { score: number; threshold: num
 /** What pushed the score up (right) or down (left). */
 export function Effects({ effects, limit = 7 }: { effects: Effect[]; limit?: number }) {
   const shown = effects.filter((e) => Math.abs(e.effect) >= 0.01).slice(0, limit);
+  if (!shown.length) return <p className="text-muted">No reasons are stored for this alert.</p>;
   const largest = Math.max(...shown.map((e) => Math.abs(e.effect)), 0.01);
   return (
     <div>

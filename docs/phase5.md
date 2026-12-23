@@ -1,5 +1,8 @@
 # Phase 5: explanations and dashboard
 
+> The Streamlit page described here was replaced by the [website](phase9.md) and removed.
+> The explanations, queries and review rules are still used.
+
 The data is **simulated**. Start the Phase 4 services first, then:
 
     python -m streamlit run dashboard/app.py   # http://127.0.0.1:8501

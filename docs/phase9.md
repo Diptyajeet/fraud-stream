@@ -28,6 +28,8 @@ browser -> FastAPI -> /            finished website files (web/dist)
   purchase" is flagged too, at 14.3%. I kept that, because it is what the model says.
 - **Files use the streaming code** (`Scorer.process`) with a store that remembers nothing.
   Cards build up history inside the file, in time order, and real history cannot change.
+- **The Streamlit page from Phase 5 was removed** once this site did everything it did. Its
+  tests were moved to the website, not dropped.
 - **Undo adds a row.** Reviews are never edited or deleted. Undo saves the verdict
   `cleared`, so the full trail remains.
 - **Effects are recomputed only for the current model.** For an alert scored by an older
@@ -57,11 +59,11 @@ There is no login, so the site only listens on this computer. Other risks:
 
 | Check | Result |
 |---|---|
-| Python tests | 255 passed |
-| Website unit tests, including text contrast in both modes | 6 passed |
-| Browser tests: desktop light, desktop dark, phone | 59 passed, 1 skipped (keyboard shortcuts on a phone) |
+| Python tests, in a new environment without Streamlit | 254 passed |
+| Website unit tests, including text contrast in both modes | 7 passed |
+| Browser tests: desktop light, desktop dark, phone | 62 passed, 1 skipped (keyboard shortcuts on a phone) |
 | Largest allowed file, 5,000 rows, on the Phase 7 laptop | 5.6 to 9.2 s in three runs |
-| Clean copy: image build without build cache, base images already downloaded | 126 s, 1.6 GB |
+| Clean copy: image build without build cache, base images already downloaded | 126 s, 1.6 GB (1.5 GB after Streamlit was removed) |
 | Clean copy: start until 20,000 transactions were saved | 112 s |
 | Clean copy: a review after restarting the API | Still there |
 | Clean copy: a test card number in uploaded files | Not in replies, logs or PostgreSQL |

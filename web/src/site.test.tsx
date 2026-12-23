@@ -35,6 +35,11 @@ test("effects say their direction in words, not only in colour", () => {
   expect(screen.queryByText("No effect")).toBeNull();
 });
 
+test("an alert without reasons says so", () => {
+  render(<Effects effects={[]} />);
+  expect(screen.getByText("No reasons are stored for this alert.")).toBeTruthy();
+});
+
 // WCAG asks for a contrast of 4.5 for text and 3 for marks.
 const css = readFileSync("src/styles.css", "utf8");
 test.each([["light", ":root {"], ["dark", ':root[data-theme="dark"] {']])("%s colours are readable", (_, start) => {
