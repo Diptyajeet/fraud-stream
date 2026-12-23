@@ -66,8 +66,31 @@ def test_drift_results():
     assert december["drift_alarms"] == december["weeks"]  # "raised one every week"
 
 
+def test_key_results_repeat_the_detailed_ones():
+    results = json.loads(Path("reports/phase3_test.json").read_text())["results"]
+    best, simple = (results[n]["metrics"]["all"] for n in ("xgboost", "baseline"))
+    t, table = best["at_threshold"], rows("## Key results")
+    assert f"{t['recall']:.1%} of fraud" in table["Fraud caught"][0]
+    assert f"with {t['precision']:.1%} of alerts" in table["Fraud caught"][0]
+    comparison = table["Compared with a simple model"][0]
+    assert comparison == f"PR-AUC of {best['pr_auc']:.3f}, against {simple['pr_auc']:.3f}"
+    assert f"Guessing scores about {best['fraud'] / best['rows']:.3f} here" in README
+
+    summary = json.loads(Path("benchmarks/results/summary.json").read_text())
+    top = summary["max_sustained_per_second"]
+    p99 = median(r["p99_ms"] for r in summary["runs"] if r["rate"] == top)
+    assert table["Speed"] == [
+        f"{top:,} transactions per second, 99% of them saved within {p99 / 1000:.1f} seconds"
+    ]
+
+    totals = json.loads(Path("reports/drift_evaluation.json").read_text())["totals"]
+    weeks = sum(f["weeks"] for f in totals["injected"].values())
+    assert f"{totals['normal_weeks']['weeks']} normal weeks" in table["Drift alarms"][0]
+    assert f"all {weeks} weeks" in table["Drift alarms"][0]
+
+
 def test_links_to_files_exist():
-    targets = re.findall(r"\]\((?!http)([^)]+)\)", README)
+    targets = re.findall(r"\]\((?!http|#)([^)]+)\)", README)
     assert targets
     for target in targets:
         assert Path(target).exists(), target

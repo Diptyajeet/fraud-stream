@@ -1,7 +1,12 @@
 # fraud-stream
 
-Scores card transactions as they arrive, explains each one it flags, and warns when
-the data starts to look different from what the model learned.
+[![tests](https://github.com/Diptyajeet/fraud-stream/actions/workflows/tests.yml/badge.svg)](https://github.com/Diptyajeet/fraud-stream/actions/workflows/tests.yml)
+![Python 3.14](https://img.shields.io/badge/python-3.14-blue)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
+**A real-time fraud detection system that runs on one laptop.** It scores card
+transactions as they arrive, explains each one it flags, and warns when the data starts
+to look different from what the model learned.
 
 > **This uses simulated data** (Kaggle
 > [`kartik2112/fraud-detection`](https://www.kaggle.com/datasets/kartik2112/fraud-detection)).
@@ -10,7 +15,32 @@ the data starts to look different from what the model learned.
 
 ![Marking an alert as fraud in the dashboard](docs/images/review.gif)
 
+**Contents:** [Key results](#key-results) · [How it works](#how-it-works) ·
+[Run it](#run-it) · [Results in detail](#results-in-detail) ·
+[Limitations](#limitations) · [Project guide](#project-guide)
+
+## Key results
+
+| | |
+|---|---|
+| **Fraud caught** | 97.2% of fraud in the test period, with 56.1% of alerts being real fraud |
+| **Compared with a simple model** | PR-AUC of 0.958, against 0.362 |
+| **Speed** | 2,000 transactions per second, 99% of them saved within 0.6 seconds |
+| **Reliability** | Force-stopping services mid-run lost and duplicated nothing |
+| **Drift alarms** | None in 23 normal weeks, and one in all 18 weeks with an artificial fault |
+
 ## How it works
+
+1. **Replay.** Past transactions are sent one by one, as if they were happening now.
+2. **Remember.** For each card, the system keeps recent history: how often it was used,
+   how much was spent, and its usual amount.
+3. **Score.** A model compares the new transaction with that history and gives it a
+   fraud score.
+4. **Explain.** If the score is high, it stores the main reasons in plain words, such as
+   "11.9 times this card's average amount".
+5. **Review.** A person opens the dashboard and marks each alert as fraud or not fraud.
+6. **Watch.** A monitor compares the latest week with the training data, and raises an
+   alarm if they differ too much.
 
 ```mermaid
 flowchart LR
@@ -25,6 +55,8 @@ flowchart LR
     S & W & M -. metrics .-> G[Prometheus and Grafana]
 ```
 
+Three design choices matter most:
+
 - **Same features in training and live.** One class calculates card history for both,
   and a test checks that streamed scores equal offline scores exactly.
 - **Safe to crash.** Kafka may deliver a message twice. Redis and PostgreSQL recognise
@@ -35,9 +67,16 @@ flowchart LR
 
 You need [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker
 with Compose) with at least 4 GB of memory, about 6 GB of free disk space, and a free
-Kaggle account.
+Kaggle account. You do not need Python.
 
-**1. Get the data.** Download the
+**1. Get the code and the data.**
+
+```
+git clone https://github.com/Diptyajeet/fraud-stream.git
+cd fraud-stream
+```
+
+Download the
 [dataset](https://www.kaggle.com/datasets/kartik2112/fraud-detection), unzip it, and put
 `fraudTrain.csv` and `fraudTest.csv` in a folder named `data/raw` inside this project.
 
@@ -90,7 +129,23 @@ this project's stored data, including reviews.
 | `port is already allocated` | Close the program using that port |
 | A service stops with code 137 | Docker ran out of memory: give it at least 4 GB, or leave out `--profile monitoring` |
 
-## Results
+## Results in detail
+
+<details>
+<summary><b>What the terms mean</b></summary>
+
+| Term | Meaning |
+|---|---|
+| PR-AUC | How well the model ranks fraud above genuine transactions. 1 is perfect. Guessing scores about 0.004 here, because fraud is so rare |
+| Recall | Share of all fraud that was flagged |
+| Precision | Share of flagged transactions that really were fraud |
+| False positives | Genuine transactions flagged by mistake |
+| p50, p95, p99 | Half, 95% and 99% of transactions finished within this time |
+| Drift | The data no longer looks like what the model learned from |
+
+Accuracy is not reported. Calling everything genuine would score over 99% and catch no
+fraud.
+</details>
 
 ### Model
 Measured once on the last six months, which were never used to build or tune the model
@@ -144,7 +199,33 @@ not fully independent. [Details](docs/phase6.md)
 - **No logins.** Every page is open to this computer only. Do not put it on a network.
 - One Kafka server and one of each service: a design to learn from, not for production.
 
-## Development
+## Project guide
+
+### Built with
+
+| Job | Tools |
+|---|---|
+| Model and explanations | XGBoost, scikit-learn, SHAP, pandas, MLflow |
+| Streaming and storage | Kafka, Redis, PostgreSQL |
+| Pages and API | Streamlit, FastAPI |
+| Monitoring | Prometheus, Grafana |
+| Packaging and tests | Docker Compose, pytest, GitHub Actions |
+
+### Folders
+
+| Folder | What is inside |
+|---|---|
+| [`features/`](features) | Feature code shared by training and live scoring |
+| [`training/`](training) | Time-based split, training, evaluation, retraining, rollback |
+| [`streaming/`](streaming) | Producer, scorer and database writer |
+| [`api/`](api) | Score one transaction over HTTP |
+| [`dashboard/`](dashboard) | Alert review page |
+| [`monitoring/`](monitoring) | Drift checks, alert rules, Grafana dashboard |
+| [`benchmarks/`](benchmarks) | Load test and its results |
+| [`tests/`](tests) | Automated tests |
+| [`docs/`](docs) | One short design note per phase |
+
+### Run the tests
 
 ```powershell
 python -m venv .venv
@@ -168,7 +249,9 @@ Tests that need the Kaggle data are listed as skipped until you have built it:
 
 The test set has been used, so `training.final_test` refuses to run again.
 
-## Design notes
+### Design notes
+Each one explains the decisions, the results and what went wrong.
+
 [1. Data and baseline](docs/phase1.md) ·
 [2. Features](docs/phase2.md) ·
 [3. Model](docs/phase3.md) ·
