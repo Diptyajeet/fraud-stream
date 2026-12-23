@@ -177,3 +177,7 @@ The test set has been used, so `training.final_test` refuses to run again.
 [6. Monitoring and drift](docs/phase6.md) ·
 [7. Retraining and benchmarks](docs/phase7.md) ·
 [8. Packaging](docs/phase8.md)
+
+## Licence
+The code is under the [MIT licence](LICENSE). The Kaggle dataset is not included and has
+its own terms.
