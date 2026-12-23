@@ -13,7 +13,7 @@ to look different from what the model learned.
 > No real people, cards or payments are involved. The results show how the system
 > works, not how well it would catch real fraud.
 
-![Marking an alert as fraud in the dashboard](docs/images/review.gif)
+![The website: overview, trying an example, an alert with its reasons, and checking a file](docs/images/site.gif)
 
 **Contents:** [Key results](#key-results) · [How it works](#how-it-works) ·
 [Run it](#run-it) · [Results in detail](#results-in-detail) ·
@@ -38,7 +38,7 @@ to look different from what the model learned.
    fraud score.
 4. **Explain.** If the score is high, it stores the main reasons in plain words, such as
    "11.9 times this card's average amount".
-5. **Review.** A person opens the dashboard and marks each alert as fraud or not fraud.
+5. **Review.** A person opens the website and marks each alert as fraud or not fraud.
 6. **Watch.** A monitor compares the latest week with the training data, and raises an
    alarm if they differ too much.
 
@@ -51,12 +51,26 @@ flowchart TD
     S --> K[Kafka: scored]
     K --> W[Writer]
     W --> P[(PostgreSQL)]
-    P <--> B[Review dashboard]
+    P <--> B[Website and API]
     P --> M[Drift monitor]
 ```
 
 The scorer, writer, drift monitor and API also send their measurements to Prometheus,
 and Grafana shows them.
+
+### The website
+
+| Page | What you can do |
+|---|---|
+| Overview | See totals, alerts per day and system health |
+| Alerts | Search and filter alerts, see what moved each score, decide, and undo |
+| Try it | Change a made-up purchase and watch the real model score it. Six examples are ready |
+| Check a file | Score up to 5,000 transactions from CSV, JSON or Excel, and download the results |
+| Monitoring | See whether new data still looks like the training data |
+| Learn | Read what the terms mean, with no background needed |
+
+It works on phones, in light and dark mode, and from the keyboard. Uploaded files are not
+stored and never change card history.
 
 Three design choices matter most:
 
@@ -103,15 +117,16 @@ docker run --rm python:3.14-slim python -c "import secrets as s; print('CARD_HAS
 docker compose --profile monitoring up --build
 ```
 
-The first start took about 7 minutes on the laptop below: 4.4 to build the image, then
-2.2 to build the features, train the model and score a demo week. Later starts take
-under a minute. When you see `Demo week sent`, open:
+The first start took 4 to 7 minutes on the laptop below, depending on downloads: 2 to 4.4
+to build the image, then about 2 to build the features, train the model and score a demo
+week. Later starts take under a minute. When you see `Demo week sent`, open:
 
 | Page | Address |
 |---|---|
-| Review alerts | http://127.0.0.1:8501 |
-| Try one transaction | http://127.0.0.1:8001/docs |
-| Monitoring | http://127.0.0.1:3000 |
+| **Website** | http://127.0.0.1:8001 |
+| API reference | http://127.0.0.1:8001/docs |
+| System measurements (Grafana) | http://127.0.0.1:3000 |
+| Earlier review page (Streamlit) | http://127.0.0.1:8501 |
 
 To send more transactions, in a second terminal:
 
@@ -210,9 +225,10 @@ not fully independent. [Details](docs/phase6.md)
 |---|---|
 | Model and explanations | XGBoost, scikit-learn, SHAP, pandas, MLflow |
 | Streaming and storage | Kafka, Redis, PostgreSQL |
-| Pages and API | Streamlit, FastAPI |
+| Website | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Recharts |
+| API | FastAPI |
 | Monitoring | Prometheus, Grafana |
-| Packaging and tests | Docker Compose, pytest, GitHub Actions |
+| Packaging and tests | Docker Compose, pytest, Vitest, Playwright, GitHub Actions |
 
 ### Folders
 
@@ -221,8 +237,9 @@ not fully independent. [Details](docs/phase6.md)
 | [`features/`](features) | Feature code shared by training and live scoring |
 | [`training/`](training) | Time-based split, training, evaluation, retraining, rollback |
 | [`streaming/`](streaming) | Producer, scorer and database writer |
-| [`api/`](api) | Score one transaction over HTTP |
-| [`dashboard/`](dashboard) | Alert review page |
+| [`web/`](web) | The website |
+| [`api/`](api) | Serves the website and scores transactions over HTTP |
+| [`dashboard/`](dashboard) | Alert queries, and the earlier review page |
 | [`monitoring/`](monitoring) | Drift checks, alert rules, Grafana dashboard |
 | [`benchmarks/`](benchmarks) | Load test and its results |
 | [`tests/`](tests) | Automated tests |
@@ -238,6 +255,17 @@ docker compose up -d --wait kafka redis postgres
 ```
 
 On macOS or Linux, use `.venv/bin/python`. Python 3.14 was used throughout.
+
+To work on the website you also need Node 24. From the `web` folder, with the Python
+environment active:
+
+| Command | What it does |
+|---|---|
+| `npm ci` | Install the website's packages |
+| `npm run dev` | Open the site at http://127.0.0.1:5173 and reload it on each change (needs `python -m api.main` running) |
+| `npm run build` | Build the files that the API serves |
+| `npm test` | Unit tests |
+| `npm run e2e` | Tests in a real browser, on a temporary database. Uses Edge, so on macOS or Linux run `npx playwright install chromium` and set `CI=1` |
 
 Tests that need the Kaggle data are listed as skipped until you have built it:
 
@@ -262,7 +290,8 @@ Each one explains the decisions, the results and what went wrong.
 [5. Explanations and dashboard](docs/phase5.md) ·
 [6. Monitoring and drift](docs/phase6.md) ·
 [7. Retraining and benchmarks](docs/phase7.md) ·
-[8. Packaging](docs/phase8.md)
+[8. Packaging](docs/phase8.md) ·
+[9. Website](docs/phase9.md)
 
 ## Licence
 The code is under the [MIT licence](LICENSE). The Kaggle dataset is not included and has

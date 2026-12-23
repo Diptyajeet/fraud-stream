@@ -22,9 +22,21 @@ ALTER TABLE scored_transactions ADD COLUMN IF NOT EXISTS reasons jsonb;
 CREATE TABLE IF NOT EXISTS reviews (
     id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     trans_num   text NOT NULL REFERENCES scored_transactions,
-    verdict     text NOT NULL CHECK (verdict IN ('fraud', 'not_fraud')),
+    verdict     text NOT NULL CHECK (verdict IN ('fraud', 'not_fraud', 'cleared')),
     reviewed_at timestamptz NOT NULL DEFAULT now()
 );
+
+-- "cleared" undoes a verdict without deleting it. Older databases do not allow it yet.
+DO $$ BEGIN
+    IF NOT EXISTS (
+        SELECT FROM pg_constraint WHERE conrelid = 'reviews'::regclass
+        AND conname = 'reviews_verdict_check' AND pg_get_constraintdef(oid) LIKE '%cleared%'
+    ) THEN
+        ALTER TABLE reviews DROP CONSTRAINT IF EXISTS reviews_verdict_check;
+        ALTER TABLE reviews ADD CONSTRAINT reviews_verdict_check
+            CHECK (verdict IN ('fraud', 'not_fraud', 'cleared'));
+    END IF;
+END $$;
 
 CREATE INDEX IF NOT EXISTS reviews_by_transaction ON reviews (trans_num, id DESC);
 

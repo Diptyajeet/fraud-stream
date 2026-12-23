@@ -1,22 +1,27 @@
-"""Score one "what if" transaction over HTTP. Never changes card history.
+"""The website, and an API that scores one "what if" transaction.
 
     python -m api.main
 
-Then open http://127.0.0.1:8001/docs to try it. Only the Kafka stream may change
-card history, because it handles order and repeats.
+Then open http://127.0.0.1:8001, or /docs for the API. Neither changes card history:
+only the Kafka stream may, because it handles order and repeats.
 """
 
 import time
+from pathlib import Path
 from contextlib import asynccontextmanager
 
+import psycopg
 import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from prometheus_client import Counter, Histogram, make_asgi_app
 from pydantic import BaseModel, Field
 from redis import Redis, RedisError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from api.site import router as site
 from features.explain import Explainer
 from features.wording import describe
 from streaming.config import redis_url
@@ -24,6 +29,15 @@ from streaming.messages import BadMessage, Transaction, check
 from streaming.scorer import Scorer, load_champion
 from streaming.state import RedisStore
 
+
+WEBSITE = Path(__file__).parent.parent / "web" / "dist"  # made by `npm run build`
+# Refusing other names stops a web page elsewhere from reaching us through its own
+# domain. The last two are how Prometheus finds this service.
+HOSTS = ["127.0.0.1", "localhost", "api", "host.docker.internal"]
+POLICY = (
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+    "frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+)
 
 REQUESTS = Counter("fraud_api_requests", "Score requests by HTTP status", ["status"])
 SECONDS = Histogram("fraud_api_seconds", "Time to answer a score request")
@@ -67,6 +81,28 @@ def create_app(make_scorer) -> FastAPI:
                 REQUESTS.labels(status).inc()
                 SECONDS.observe(time.perf_counter() - started)
 
+    @app.middleware("http")
+    async def protect(request: Request, call_next):
+        # There is no login, so another site must not post through the user's browser.
+        origin = request.headers.get("origin")
+        if request.method != "GET" and origin and origin.split("://")[-1] != request.headers["host"]:
+            return JSONResponse({"detail": "Requests from other websites are refused"}, 403)
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        if not request.url.path.startswith("/assets/"):
+            # Check for a new version each time. An old page would ask for scripts that a
+            # new build has replaced. Files in /assets have a new name when they change.
+            response.headers["Cache-Control"] = "no-cache"
+        if not request.url.path.startswith("/docs"):  # that page loads its own scripts
+            response.headers["Content-Security-Policy"] = POLICY
+        return response
+
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=HOSTS)
+
+    @app.exception_handler(psycopg.OperationalError)
+    async def database_down(_request, _error):
+        return JSONResponse({"detail": "PostgreSQL is not reachable"}, status_code=503)
+
     @app.exception_handler(RequestValidationError)
     async def hide_input(_request, error: RequestValidationError):
         # The default reply repeats the input, which could be a real card number.
@@ -102,6 +138,9 @@ def create_app(make_scorer) -> FastAPI:
         scorer.store.client.ping()
         return {"status": "ok", "model_version": scorer.model_version}
 
+    app.include_router(site)
+    if WEBSITE.exists():  # last, so it cannot hide the routes above
+        app.mount("/", StaticFiles(directory=WEBSITE, html=True))
     return app
 
 

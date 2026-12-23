@@ -7,8 +7,14 @@
 !monitoring
 !streaming
 !training
+!web
 !reports/phase3_validation.json
 !setup_project.py
 !requirements.txt
 benchmarks/results
+web/node_modules
+web/dist
+web/e2e
+web/test-results
+web/playwright-report
 **/__pycache__

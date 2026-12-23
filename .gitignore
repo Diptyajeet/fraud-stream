@@ -8,3 +8,7 @@ mlruns/
 mlflow.db
 mlartifacts/
 .claude/
+node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/

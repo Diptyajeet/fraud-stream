@@ -26,6 +26,25 @@ CATEGORIES = {
 }
 
 
+TITLES = {
+    "log_amt": "Amount",
+    "category": "Purchase type",
+    "hour": "Hour of day",
+    "weekday": "Day of week",
+    "distance_km": "Distance from home",
+    "seconds_since_last": "Time since last transaction",
+    "amt_vs_average": "Amount against card's average",
+    "score": "Fraud score",
+    **{f"count_{w}": f"Transactions in the last {t}" for w, t in WINDOWS.items()},
+    **{f"spend_{w}": f"Spending in the last {t}" for w, t in WINDOWS.items()},
+}
+
+
+def title(feature: str) -> str:
+    """A short name for charts."""
+    return TITLES[feature]
+
+
 def category_name(category: str) -> str:
     return CATEGORIES.get(category, category)
 

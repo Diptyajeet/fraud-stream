@@ -42,6 +42,9 @@ class FakeExplainer:
     def top_reasons(self, features):
         return [[{"feature": "hour", "effect": float(h) + 1}] for h in features["hour"]]
 
+    def effects(self, features):
+        return features[["log_amt", "hour"]].astype(float)
+
 
 def listening(*ports) -> bool:
     """False only if nothing is listening. Any other fault must fail the test."""

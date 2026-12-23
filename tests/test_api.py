@@ -30,7 +30,7 @@ def scorer():
 
 @pytest.fixture
 def client(scorer):
-    with TestClient(create_app(lambda: scorer)) as client:
+    with TestClient(create_app(lambda: scorer), base_url="http://127.0.0.1") as client:
         yield client
 
 

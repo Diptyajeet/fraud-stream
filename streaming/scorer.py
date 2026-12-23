@@ -85,8 +85,20 @@ class Scorer:
         before the card's latest transaction.
         """
         histories, _ = self.store.load([tx.card], [])
-        row = histories.get(tx.card, CardHistory()).features(tx.unix_time, tx.amt)
-        return self._score([tx], [row])[0], tx.card in histories
+        history = histories.get(tx.card, CardHistory())
+        return self.score_with(tx, history), tx.card in histories
+
+    def score_with(self, tx: Transaction, history: CardHistory) -> dict:
+        """Score one transaction against a given history, saving nothing."""
+        return self._score([tx], [history.features(tx.unix_time, tx.amt)])[0]
+
+    def effects(self, features: dict) -> list[dict]:
+        """How much each feature raised or lowered a stored score, largest first."""
+        row = pd.DataFrame([features])
+        row = row.astype({name: "float64" for name in HISTORY_FEATURES if name in row})
+        effects = self.explainer.effects(row).iloc[0]
+        order = effects.abs().sort_values(ascending=False).index
+        return [{"feature": f, "effect": round(float(effects[f]), 4)} for f in order]
 
     def _score(self, transactions: list[Transaction], rows: list[dict]) -> list[dict]:
         if not transactions:
