@@ -1,0 +1,46 @@
+# Tests on a clean computer. The Kaggle data is never here, so tests that need it
+# are skipped, and pytest lists them at the end.
+name: tests
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No data, secrets or models are committed
+        run: |
+          bad=$(git ls-files | grep -E '^(data|models|mlruns)/|(^|/)\.env$|\.(csv|parquet|joblib|db)$' || true)
+          if [ -n "$bad" ]; then echo "Must not be committed:"; echo "$bad"; exit 1; fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Make throwaway secrets
+        run: |
+          python -c "import secrets as s; print(f'CARD_HASH_KEY={s.token_hex(32)}\nPOSTGRES_PASSWORD={s.token_hex(16)}')" > .env
+
+      - name: Check the Compose file and the Prometheus rules
+        run: |
+          docker compose --profile monitoring config --quiet
+          docker run --rm --entrypoint promtool -v "$PWD/monitoring/prometheus:/p:ro" \
+            prom/prometheus:v3.5.0 check rules /p/alerts.yml
+
+      - run: docker compose up -d --wait kafka redis postgres
+
+      - run: python -m pytest -rs
+
+      - name: The image builds, and explains missing data
+        run: |
+          docker compose build setup
+          docker compose run --rm setup > setup.log 2>&1 && exit 1
+          grep "MISSING DATA" setup.log

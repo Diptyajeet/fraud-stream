@@ -1,0 +1,9 @@
+# The Python services run in containers.
+- targets: ["scorer:8100"]
+  labels: {job: scorer}
+- targets: ["writer:8101"]
+  labels: {job: writer}
+- targets: ["drift:8102"]
+  labels: {job: drift}
+- targets: ["api:8001"]
+  labels: {job: api, __metrics_path__: /metrics/}

@@ -1,0 +1,81 @@
+{
+  "data": "Kaggle kartik2112/fraud-detection (simulated)",
+  "metrics": {
+    "train": {
+      "pr_auc": 0.4257932957938628,
+      "random_pr_auc": 0.005753176393467908,
+      "at_max_fpr": {
+        "0.001": {
+          "recall": 0.367627345844504,
+          "fpr": 0.0009996393153973542,
+          "precision": 0.6803100775193799,
+          "threshold": 0.2867901844396705
+        },
+        "0.01": {
+          "recall": 0.6315348525469169,
+          "fpr": 0.009999301900769073,
+          "precision": 0.26764664110211617,
+          "threshold": 0.0587113823396907
+        }
+      }
+    },
+    "validation": {
+      "pr_auc": 0.42826849351101537,
+      "random_pr_auc": 0.005930553145545337,
+      "at_max_fpr": {
+        "0.001": {
+          "recall": 0.3706111833550065,
+          "fpr": 0.0009969084201910806,
+          "precision": 0.6892382103990327,
+          "threshold": 0.29274010850209714
+        },
+        "0.01": {
+          "recall": 0.6293888166449935,
+          "fpr": 0.00999623734954247,
+          "precision": 0.27306064880112835,
+          "threshold": 0.05918588428148791
+        }
+      }
+    }
+  },
+  "test_set": "not scored",
+  "split": {
+    "train": {
+      "rows": 1037340,
+      "fraud": 5968,
+      "start": "2012-01-01 00:00:18",
+      "end": "2013-03-06 07:15:17"
+    },
+    "val": {
+      "rows": 259335,
+      "fraud": 1538,
+      "start": "2013-03-06 07:16:43",
+      "end": "2013-06-21 12:13:37"
+    },
+    "test": {
+      "rows": 555719,
+      "fraud": 2145,
+      "start": "2013-06-21 12:14:25",
+      "end": "2013-12-31 23:59:34"
+    }
+  },
+  "settings": {
+    "val_fraction": 0.2,
+    "features": [
+      "log_amt",
+      "category",
+      "hour",
+      "weekday"
+    ],
+    "model": "LogisticRegression(max_iter=1000), no class weights",
+    "iterations": 15
+  },
+  "environment": {
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cpus": 18,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6",
+    "scikit_learn": "1.10.0",
+    "fit_and_evaluate_seconds": 2.9
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "data": "Kaggle kartik2112/fraud-detection (simulated), replayed",
+  "measures": "from the producer sending a transaction to PostgreSQL saving it",
+  "max_sustained_per_second": 2000,
+  "settings": {
+    "rates": [
+      100,
+      500,
+      1000,
+      1500,
+      2000,
+      3000
+    ],
+    "seconds": 30,
+    "repeats": 3,
+    "scorers": 1,
+    "writers": 1,
+    "partitions": 3,
+    "scorer_batch_size": 200,
+    "model": "fraud-xgboost/1"
+  },
+  "environment": {
+    "cpu": "Intel(R) Core(TM) Ultra 5 125H",
+    "logical_cpus": 18,
+    "ram_gb": 15.7,
+    "ram_free_gb_at_start": 1.8,
+    "plugged_in": true,
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6"
+  },
+  "redis_bytes_per_remembered_result": 721,
+  "runs": [
+    {
+      "rate": 100,
+      "transactions": 3000,
+      "sent_per_second": 100.0,
+      "saved_per_second": 99.6,
+      "p50_ms": 235.0,
+      "p95_ms": 413.0,
+      "p99_ms": 522.0,
+      "highest_waiting": 49,
+      "waiting_growth_per_second": -0.3,
+      "sustained": true,
+      "run": "100-1",
+      "usage": {
+        "scorer_cpu": 973.2,
+        "writer_cpu": 1.9,
+        "scorer_mb": 378.8,
+        "writer_mb": 58.9,
+        "computer_cpu": 63.0
+      }
+    },
+    {
+      "rate": 500,
+      "transactions": 15000,
+      "sent_per_second": 500.0,
+      "saved_per_second": 497.2,
+      "p50_ms": 268.0,
+      "p95_ms": 426.0,
+      "p99_ms": 524.0,
+      "highest_waiting": 230,
+      "waiting_growth_per_second": 0.1,
+      "sustained": true,
+      "run": "500-1",
+      "usage": {
+        "scorer_cpu": 870.5,
+        "writer_cpu": 5.4,
+        "scorer_mb": 379.3,
+        "writer_mb": 58.5,
+        "computer_cpu": 64.2
+      }
+    },
+    {
+      "rate": 1000,
+      "transactions": 30000,
+      "sent_per_second": 1000.0,
+      "saved_per_second": 1007.6,
+      "p50_ms": 317.0,
+      "p95_ms": 480.0,
+      "p99_ms": 568.0,
+      "highest_waiting": 501,
+      "waiting_growth_per_second": -4.1,
+      "sustained": true,
+      "run": "1000-1",
+      "usage": {
+        "scorer_cpu": 754.4,
+        "writer_cpu": 9.6,
+        "scorer_mb": 380.9,
+        "writer_mb": 59.0,
+        "computer_cpu": 60.5
+      }
+    },
+    {
+      "rate": 1500,
+      "transactions": 45000,
+      "sent_per_second": 1499.9,
+      "saved_per_second": 1505.0,
+      "p50_ms": 317.0,
+      "p95_ms": 493.0,
+      "p99_ms": 542.0,
+      "highest_waiting": 810,
+      "waiting_growth_per_second": 6.4,
+      "sustained": true,
+      "run": "1500-1",
+      "usage": {
+        "scorer_cpu": 910.4,
+        "writer_cpu": 14.4,
+        "scorer_mb": 381.2,
+        "writer_mb": 59.5,
+        "computer_cpu": 72.9
+      }
+    },
+    {
+      "rate": 2000,
+      "transactions": 60000,
+      "sent_per_second": 2000.0,
+      "saved_per_second": 2007.0,
+      "p50_ms": 340.0,
+      "p95_ms": 479.0,
+      "p99_ms": 544.0,
+      "highest_waiting": 1076,
+      "waiting_growth_per_second": 10.0,
+      "sustained": true,
+      "run": "2000-1",
+      "usage": {
+        "scorer_cpu": 976.9,
+        "writer_cpu": 21.0,
+        "scorer_mb": 379.5,
+        "writer_mb": 57.7,
+        "computer_cpu": 82.5
+      }
+    },
+    {
+      "rate": 3000,
+      "transactions": 90000,
+      "sent_per_second": 3000.0,
+      "saved_per_second": 2350.0,
+      "p50_ms": 4578.0,
+      "p95_ms": 9980.0,
+      "p99_ms": 10260.0,
+      "highest_waiting": 20658,
+      "waiting_growth_per_second": 666.2,
+      "sustained": false,
+      "run": "3000-1",
+      "usage": {
+        "scorer_cpu": 951.1,
+        "writer_cpu": 24.0,
+        "scorer_mb": 361.0,
+        "writer_mb": 40.5,
+        "computer_cpu": 83.7
+      }
+    },
+    {
+      "rate": 100,
+      "transactions": 3000,
+      "sent_per_second": 100.0,
+      "saved_per_second": 100.0,
+      "p50_ms": 233.0,
+      "p95_ms": 410.0,
+      "p99_ms": 519.0,
+      "highest_waiting": 50,
+      "waiting_growth_per_second": -0.0,
+      "sustained": true,
+      "run": "100-2",
+      "usage": {
+        "scorer_cpu": 978.9,
+        "writer_cpu": 1.8,
+        "scorer_mb": 335.5,
+        "writer_mb": 35.3,
+        "computer_cpu": 63.3
+      }
+    },
+    {
+      "rate": 500,
+      "transactions": 15000,
+      "sent_per_second": 500.0,
+      "saved_per_second": 499.4,
+      "p50_ms": 268.0,
+      "p95_ms": 436.0,
+      "p99_ms": 572.0,
+      "highest_waiting": 273,
+      "waiting_growth_per_second": 0.3,
+      "sustained": true,
+      "run": "500-2",
+      "usage": {
+        "scorer_cpu": 877.6,
+        "writer_cpu": 5.3,
+        "scorer_mb": 335.2,
+        "writer_mb": 33.7,
+        "computer_cpu": 63.3
+      }
+    },
+    {
+      "rate": 1000,
+      "transactions": 30000,
+      "sent_per_second": 1000.0,
+      "saved_per_second": 1004.4,
+      "p50_ms": 320.0,
+      "p95_ms": 472.0,
+      "p99_ms": 523.0,
+      "highest_waiting": 446,
+      "waiting_growth_per_second": -0.6,
+      "sustained": true,
+      "run": "1000-2",
+      "usage": {
+        "scorer_cpu": 759.1,
+        "writer_cpu": 9.5,
+        "scorer_mb": 335.2,
+        "writer_mb": 34.1,
+        "computer_cpu": 59.7
+      }
+    },
+    {
+      "rate": 1500,
+      "transactions": 45000,
+      "sent_per_second": 1500.0,
+      "saved_per_second": 1485.0,
+      "p50_ms": 352.0,
+      "p95_ms": 528.0,
+      "p99_ms": 619.0,
+      "highest_waiting": 1062,
+      "waiting_growth_per_second": 4.0,
+      "sustained": true,
+      "run": "1500-2",
+      "usage": {
+        "scorer_cpu": 841.0,
+        "writer_cpu": 15.4,
+        "scorer_mb": 335.7,
+        "writer_mb": 35.0,
+        "computer_cpu": 73.3
+      }
+    },
+    {
+      "rate": 2000,
+      "transactions": 60000,
+      "sent_per_second": 2000.0,
+      "saved_per_second": 2015.0,
+      "p50_ms": 361.0,
+      "p95_ms": 593.0,
+      "p99_ms": 698.0,
+      "highest_waiting": 1416,
+      "waiting_growth_per_second": -16.6,
+      "sustained": true,
+      "run": "2000-2",
+      "usage": {
+        "scorer_cpu": 966.0,
+        "writer_cpu": 21.0,
+        "scorer_mb": 335.6,
+        "writer_mb": 35.3,
+        "computer_cpu": 82.6
+      }
+    },
+    {
+      "rate": 3000,
+      "transactions": 90000,
+      "sent_per_second": 2999.9,
+      "saved_per_second": 2236.6,
+      "p50_ms": 6157.0,
+      "p95_ms": 12570.0,
+      "p99_ms": 13980.0,
+      "highest_waiting": 25560,
+      "waiting_growth_per_second": 758.5,
+      "sustained": false,
+      "run": "3000-2",
+      "usage": {
+        "scorer_cpu": 856.1,
+        "writer_cpu": 24.8,
+        "scorer_mb": 340.0,
+        "writer_mb": 51.7,
+        "computer_cpu": 83.8
+      }
+    },
+    {
+      "rate": 100,
+      "transactions": 3000,
+      "sent_per_second": 100.0,
+      "saved_per_second": 100.4,
+      "p50_ms": 238.0,
+      "p95_ms": 426.0,
+      "p99_ms": 545.0,
+      "highest_waiting": 48,
+      "waiting_growth_per_second": -0.2,
+      "sustained": true,
+      "run": "100-3",
+      "usage": {
+        "scorer_cpu": 916.7,
+        "writer_cpu": 2.0,
+        "scorer_mb": 337.8,
+        "writer_mb": 53.1,
+        "computer_cpu": 65.6
+      }
+    },
+    {
+      "rate": 500,
+      "transactions": 15000,
+      "sent_per_second": 500.0,
+      "saved_per_second": 497.2,
+      "p50_ms": 295.0,
+      "p95_ms": 483.0,
+      "p99_ms": 592.0,
+      "highest_waiting": 306,
+      "waiting_growth_per_second": -1.1,
+      "sustained": true,
+      "run": "500-3",
+      "usage": {
+        "scorer_cpu": 695.8,
+        "writer_cpu": 6.4,
+        "scorer_mb": 337.6,
+        "writer_mb": 53.2,
+        "computer_cpu": 66.8
+      }
+    },
+    {
+      "rate": 1000,
+      "transactions": 30000,
+      "sent_per_second": 1000.0,
+      "saved_per_second": 990.5,
+      "p50_ms": 343.0,
+      "p95_ms": 533.0,
+      "p99_ms": 652.0,
+      "highest_waiting": 675,
+      "waiting_growth_per_second": 1.2,
+      "sustained": true,
+      "run": "1000-3",
+      "usage": {
+        "scorer_cpu": 681.5,
+        "writer_cpu": 10.4,
+        "scorer_mb": 337.7,
+        "writer_mb": 51.5,
+        "computer_cpu": 61.9
+      }
+    },
+    {
+      "rate": 1500,
+      "transactions": 45000,
+      "sent_per_second": 1499.9,
+      "saved_per_second": 1493.2,
+      "p50_ms": 361.0,
+      "p95_ms": 538.0,
+      "p99_ms": 630.0,
+      "highest_waiting": 830,
+      "waiting_growth_per_second": -1.6,
+      "sustained": true,
+      "run": "1500-3",
+      "usage": {
+        "scorer_cpu": 866.6,
+        "writer_cpu": 15.9,
+        "scorer_mb": 337.9,
+        "writer_mb": 51.1,
+        "computer_cpu": 74.3
+      }
+    },
+    {
+      "rate": 2000,
+      "transactions": 60000,
+      "sent_per_second": 2000.0,
+      "saved_per_second": 1995.0,
+      "p50_ms": 352.0,
+      "p95_ms": 515.0,
+      "p99_ms": 620.0,
+      "highest_waiting": 998,
+      "waiting_growth_per_second": -0.1,
+      "sustained": true,
+      "run": "2000-3",
+      "usage": {
+        "scorer_cpu": 922.1,
+        "writer_cpu": 21.2,
+        "scorer_mb": 337.4,
+        "writer_mb": 40.1,
+        "computer_cpu": 83.7
+      }
+    },
+    {
+      "rate": 3000,
+      "transactions": 90000,
+      "sent_per_second": 3000.0,
+      "saved_per_second": 2085.0,
+      "p50_ms": 5316.0,
+      "p95_ms": 13115.0,
+      "p99_ms": 15026.0,
+      "highest_waiting": 25600,
+      "waiting_growth_per_second": 852.1,
+      "sustained": false,
+      "run": "3000-3",
+      "usage": {
+        "scorer_cpu": 867.7,
+        "writer_cpu": 22.6,
+        "scorer_mb": 340.7,
+        "writer_mb": 36.7,
+        "computer_cpu": 83.5
+      }
+    }
+  ]
+}

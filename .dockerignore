@@ -1,0 +1,14 @@
+# Only code goes into the image: no data, secrets, models or local history.
+*
+!api
+!benchmarks
+!dashboard
+!features
+!monitoring
+!streaming
+!training
+!reports/phase3_validation.json
+!setup_project.py
+!requirements.txt
+benchmarks/results
+**/__pycache__

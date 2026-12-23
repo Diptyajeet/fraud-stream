@@ -1,0 +1,3783 @@
+{
+ "totals": {
+  "normal_weeks": {
+   "weeks": 23,
+   "drift_alarms": 0,
+   "unusual_alert_rate": 0
+  },
+  "december_weeks": {
+   "weeks": 4,
+   "drift_alarms": 4,
+   "unusual_alert_rate": 2
+  },
+  "injected": {
+   "amounts": {
+    "weeks": 6,
+    "caught": 6,
+    "unusual_alert_rate": 6,
+    "lowest_psi": 0.2215,
+    "limit": 0.05
+   },
+   "category": {
+    "weeks": 6,
+    "caught": 6,
+    "unusual_alert_rate": 0,
+    "lowest_psi": 0.75,
+    "limit": 0.05
+   },
+   "hours": {
+    "weeks": 6,
+    "caught": 6,
+    "unusual_alert_rate": 0,
+    "lowest_psi": 0.0925,
+    "limit": 0.05
+   }
+  }
+ },
+ "normal": [
+  {
+   "week": "2013-06-22",
+   "december": false,
+   "window_end": 1372463999,
+   "rows": 20029,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0147,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0087,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.043,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0308,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0077,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.006191023016625893,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-06-29",
+   "december": false,
+   "window_end": 1373068784,
+   "rows": 19995,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0136,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0125,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0524,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0344,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.008102025506376594,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-07-06",
+   "december": false,
+   "window_end": 1373673596,
+   "rows": 20146,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0158,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0114,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0473,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0284,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0071,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0037,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007594559714087163,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-07-13",
+   "december": false,
+   "window_end": 1374278376,
+   "rows": 19792,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0123,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0127,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.042,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0338,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0055,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0012,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0024,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.005709377526273242,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-07-20",
+   "december": false,
+   "window_end": 1374883191,
+   "rows": 19918,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.013,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.011,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0385,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0362,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0069,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0026,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007229641530274124,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-07-27",
+   "december": false,
+   "window_end": 1375487990,
+   "rows": 19754,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0111,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0097,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0397,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0231,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0059,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0019,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.005568492457223854,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-08-03",
+   "december": false,
+   "window_end": 1376092701,
+   "rows": 20019,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0185,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0111,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.048,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.023,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0073,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0017,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.009940556471352216,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-08-10",
+   "december": false,
+   "window_end": 1376697597,
+   "rows": 19523,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.01,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0083,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0507,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0411,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.006863699226553296,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-08-17",
+   "december": false,
+   "window_end": 1377302385,
+   "rows": 19781,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0117,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0079,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0288,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0213,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0054,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.006319195187300945,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-08-24",
+   "december": false,
+   "window_end": 1377907180,
+   "rows": 19599,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0012,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.009,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0086,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0341,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0163,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0044,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007959589774988519,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-08-31",
+   "december": false,
+   "window_end": 1378511958,
+   "rows": 17681,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0104,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0009,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0008,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0299,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0186,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007804988405633166,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-09-07",
+   "december": false,
+   "window_end": 1379116785,
+   "rows": 16268,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0021,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0054,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0038,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0428,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0249,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1042,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0425,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0091,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.002,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.00774526678141136,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-09-14",
+   "december": false,
+   "window_end": 1379721585,
+   "rows": 16008,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0025,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0029,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.041,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.023,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.113,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0473,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0106,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0013,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.006434282858570715,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-09-21",
+   "december": false,
+   "window_end": 1380326321,
+   "rows": 15922,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0025,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0072,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0047,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.055,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0258,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.2141,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0739,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.013,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0043,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.009420927019218692,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-09-28",
+   "december": false,
+   "window_end": 1380931142,
+   "rows": 16018,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0042,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0026,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0485,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0223,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1783,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0519,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0099,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0024,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.009177175677362967,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-10-05",
+   "december": false,
+   "window_end": 1381535994,
+   "rows": 15928,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0019,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0044,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0596,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0284,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1806,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0571,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0105,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.010045203415369162,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-10-12",
+   "december": false,
+   "window_end": 1382140795,
+   "rows": 15972,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0012,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0017,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0036,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0022,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0441,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0192,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1453,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0445,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0089,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.010393188079138492,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-10-19",
+   "december": false,
+   "window_end": 1382745586,
+   "rows": 15888,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0054,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0043,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.059,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0313,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1789,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0548,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0138,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0028,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007867573011077543,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-10-26",
+   "december": false,
+   "window_end": 1383350359,
+   "rows": 15993,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0021,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0038,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0024,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.048,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0277,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1996,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.057,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0099,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0013,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0022,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.0068780091289939345,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-11-02",
+   "december": false,
+   "window_end": 1383955185,
+   "rows": 15867,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0058,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0039,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0492,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0286,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1557,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0531,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0132,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0013,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.008130081300813009,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-11-09",
+   "december": false,
+   "window_end": 1384559959,
+   "rows": 16102,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0032,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0022,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0423,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0258,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1771,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0739,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0083,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.00558936778039995,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-11-16",
+   "december": false,
+   "window_end": 1385164773,
+   "rows": 15754,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0078,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0047,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0488,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0362,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1901,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0818,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.015,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0017,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007299733401041005,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-11-23",
+   "december": false,
+   "window_end": 1385769564,
+   "rows": 15666,
+   "status": "normal",
+   "features": {
+    "log_amt": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0021,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0051,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0041,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0645,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0348,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.201,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0689,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0129,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.009064215498531852,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": []
+  },
+  {
+   "week": "2013-11-30",
+   "december": true,
+   "window_end": 1386374398,
+   "rows": 31856,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0532,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "spend_1h": {
+     "psi": 0.0321,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.4074,
+     "limit": 0.1044,
+     "drifted": true
+    },
+    "spend_24h": {
+     "psi": 0.2739,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 0.2159,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.1269,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.1735,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "amt_vs_average": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0095,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.004677297840281266,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "count_1h",
+    "count_24h",
+    "spend_24h",
+    "seconds_since_last"
+   ]
+  },
+  {
+   "week": "2013-12-07",
+   "december": true,
+   "window_end": 1386979191,
+   "rows": 31929,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0523,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "spend_1h": {
+     "psi": 0.0321,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.5069,
+     "limit": 0.1044,
+     "drifted": true
+    },
+    "spend_24h": {
+     "psi": 0.3387,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 1.0457,
+     "limit": 0.3209,
+     "drifted": true
+    },
+    "spend_7d": {
+     "psi": 0.6816,
+     "limit": 0.1276,
+     "drifted": true
+    },
+    "seconds_since_last": {
+     "psi": 0.1863,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0276,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.005136396379466942,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "count_1h",
+    "count_24h",
+    "spend_24h",
+    "count_7d",
+    "spend_7d",
+    "seconds_since_last"
+   ]
+  },
+  {
+   "week": "2013-12-14",
+   "december": true,
+   "window_end": 1387583960,
+   "rows": 31858,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0516,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "spend_1h": {
+     "psi": 0.0318,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.4871,
+     "limit": 0.1044,
+     "drifted": true
+    },
+    "spend_24h": {
+     "psi": 0.3299,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 1.0419,
+     "limit": 0.3209,
+     "drifted": true
+    },
+    "spend_7d": {
+     "psi": 0.6705,
+     "limit": 0.1276,
+     "drifted": true
+    },
+    "seconds_since_last": {
+     "psi": 0.1821,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0228,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.004363111306422249,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "count_1h",
+    "count_24h",
+    "spend_24h",
+    "count_7d",
+    "spend_7d",
+    "seconds_since_last"
+   ]
+  },
+  {
+   "week": "2013-12-21",
+   "december": true,
+   "window_end": 1388188777,
+   "rows": 31504,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0463,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0282,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.4907,
+     "limit": 0.1044,
+     "drifted": true
+    },
+    "spend_24h": {
+     "psi": 0.3226,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 1.0425,
+     "limit": 0.3209,
+     "drifted": true
+    },
+    "spend_7d": {
+     "psi": 0.6656,
+     "limit": 0.1276,
+     "drifted": true
+    },
+    "seconds_since_last": {
+     "psi": 0.1807,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "amt_vs_average": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0289,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.0027615540883697306,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "count_24h",
+    "spend_24h",
+    "count_7d",
+    "spend_7d",
+    "seconds_since_last"
+   ]
+  }
+ ],
+ "injected": [
+  {
+   "week": "2013-06-22",
+   "kind": "amounts",
+   "caught": true,
+   "window_end": 1372463999,
+   "rows": 20029,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.2259,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0024,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0147,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.1508,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 0.043,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.1969,
+     "limit": 0.1276,
+     "drifted": true
+    },
+    "seconds_since_last": {
+     "psi": 0.0077,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.1841,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "score": {
+     "psi": 0.142,
+     "limit": 0.05,
+     "drifted": true
+    }
+   },
+   "alert_rate": {
+    "value": 0.02756003794497978,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "log_amt",
+    "spend_24h",
+    "spend_7d",
+    "amt_vs_average",
+    "score"
+   ]
+  },
+  {
+   "week": "2013-06-22",
+   "kind": "category",
+   "caught": true,
+   "window_end": 1372463999,
+   "rows": 20029,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.7515,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "hour": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0147,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0087,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.043,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0308,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0077,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0015,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.005541964151979629,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "category"
+   ]
+  },
+  {
+   "week": "2013-06-22",
+   "kind": "hours",
+   "caught": true,
+   "window_end": 1372485599,
+   "rows": 20029,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0925,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "weekday": {
+     "psi": 0.0112,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0002,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0114,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0048,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0266,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0195,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0039,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0216,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.006540516251435419,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "hour"
+   ]
+  },
+  {
+   "week": "2013-07-20",
+   "kind": "amounts",
+   "caught": true,
+   "window_end": 1374883191,
+   "rows": 19918,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.2245,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0033,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.013,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.1634,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 0.0385,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.1792,
+     "limit": 0.1276,
+     "drifted": true
+    },
+    "seconds_since_last": {
+     "psi": 0.0069,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.1937,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "score": {
+     "psi": 0.1468,
+     "limit": 0.05,
+     "drifted": true
+    }
+   },
+   "alert_rate": {
+    "value": 0.027412390802289386,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "log_amt",
+    "spend_24h",
+    "spend_7d",
+    "amt_vs_average",
+    "score"
+   ]
+  },
+  {
+   "week": "2013-07-20",
+   "kind": "category",
+   "caught": true,
+   "window_end": 1374883191,
+   "rows": 19918,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.7584,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "hour": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.013,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.011,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0385,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0362,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0069,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.0067275830906717545,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "category"
+   ]
+  },
+  {
+   "week": "2013-07-20",
+   "kind": "hours",
+   "caught": true,
+   "window_end": 1374904791,
+   "rows": 19918,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0925,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "weekday": {
+     "psi": 0.0108,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0099,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0086,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0291,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.028,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0033,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0205,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007028818154433176,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "hour"
+   ]
+  },
+  {
+   "week": "2013-08-17",
+   "kind": "amounts",
+   "caught": true,
+   "window_end": 1377302385,
+   "rows": 19781,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.2215,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0032,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0117,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.1469,
+     "limit": 0.0504,
+     "drifted": true
+    },
+    "count_7d": {
+     "psi": 0.0288,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.1606,
+     "limit": 0.1276,
+     "drifted": true
+    },
+    "seconds_since_last": {
+     "psi": 0.0054,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.1848,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "score": {
+     "psi": 0.1559,
+     "limit": 0.05,
+     "drifted": true
+    }
+   },
+   "alert_rate": {
+    "value": 0.026237298417673523,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "log_amt",
+    "spend_24h",
+    "spend_7d",
+    "amt_vs_average",
+    "score"
+   ]
+  },
+  {
+   "week": "2013-08-17",
+   "kind": "category",
+   "caught": true,
+   "window_end": 1377302385,
+   "rows": 19781,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.75,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0117,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0079,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0288,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0213,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0054,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.006167534502805723,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "category"
+   ]
+  },
+  {
+   "week": "2013-08-17",
+   "kind": "hours",
+   "caught": true,
+   "window_end": 1377323985,
+   "rows": 19781,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0969,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "weekday": {
+     "psi": 0.0137,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0005,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0098,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0048,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.0238,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0135,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0025,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0224,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007481927101764319,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "hour"
+   ]
+  },
+  {
+   "week": "2013-09-14",
+   "kind": "amounts",
+   "caught": true,
+   "window_end": 1379721585,
+   "rows": 16008,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.2319,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0025,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.041,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0408,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.113,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0123,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0106,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.2006,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "score": {
+     "psi": 0.1696,
+     "limit": 0.05,
+     "drifted": true
+    }
+   },
+   "alert_rate": {
+    "value": 0.02923538230884558,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "log_amt",
+    "amt_vs_average",
+    "score"
+   ]
+  },
+  {
+   "week": "2013-09-14",
+   "kind": "category",
+   "caught": true,
+   "window_end": 1379721585,
+   "rows": 16008,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.7646,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "hour": {
+     "psi": 0.0025,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.004,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0029,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.041,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.023,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.113,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0473,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0106,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0068,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.00624687656171914,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "category"
+   ]
+  },
+  {
+   "week": "2013-09-14",
+   "kind": "hours",
+   "caught": true,
+   "window_end": 1379743185,
+   "rows": 16008,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0011,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0955,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "weekday": {
+     "psi": 0.0091,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0043,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0757,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0402,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.184,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.075,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0157,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.032,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.007683658170914542,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "hour"
+   ]
+  },
+  {
+   "week": "2013-10-12",
+   "kind": "amounts",
+   "caught": true,
+   "window_end": 1382140795,
+   "rows": 15972,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.2307,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "category": {
+     "psi": 0.0012,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0017,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0036,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0441,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0486,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1453,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0217,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0089,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.188,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "score": {
+     "psi": 0.1807,
+     "limit": 0.05,
+     "drifted": true
+    }
+   },
+   "alert_rate": {
+    "value": 0.03005259203606311,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "log_amt",
+    "amt_vs_average",
+    "score"
+   ]
+  },
+  {
+   "week": "2013-10-12",
+   "kind": "category",
+   "caught": true,
+   "window_end": 1382140795,
+   "rows": 15972,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.7549,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "hour": {
+     "psi": 0.0017,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.001,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0036,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0022,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0441,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0192,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1453,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0445,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0089,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.007,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.009391435011269721,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "category"
+   ]
+  },
+  {
+   "week": "2013-10-12",
+   "kind": "hours",
+   "caught": true,
+   "window_end": 1382162395,
+   "rows": 15972,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0012,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.099,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "weekday": {
+     "psi": 0.012,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0038,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0022,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0836,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0358,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.2235,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0702,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0362,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.012021036814425245,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "hour"
+   ]
+  },
+  {
+   "week": "2013-11-09",
+   "kind": "amounts",
+   "caught": true,
+   "window_end": 1384559959,
+   "rows": 16102,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.2325,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "category": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0032,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0003,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0423,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0451,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1771,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0178,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0083,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.1967,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "score": {
+     "psi": 0.1659,
+     "limit": 0.05,
+     "drifted": true
+    }
+   },
+   "alert_rate": {
+    "value": 0.027015277605266428,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": true
+   },
+   "drifted": [
+    "log_amt",
+    "amt_vs_average",
+    "score"
+   ]
+  },
+  {
+   "week": "2013-11-09",
+   "kind": "category",
+   "caught": true,
+   "window_end": 1384559959,
+   "rows": 16102,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.7649,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "hour": {
+     "psi": 0.0014,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "weekday": {
+     "psi": 0.0007,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0032,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0022,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0423,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0258,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.1771,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.0739,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0083,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0052,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.005154639175257732,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "category"
+   ]
+  },
+  {
+   "week": "2013-11-09",
+   "kind": "hours",
+   "caught": true,
+   "window_end": 1384581559,
+   "rows": 16102,
+   "status": "drift",
+   "features": {
+    "log_amt": {
+     "psi": 0.0006,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "category": {
+     "psi": 0.0008,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "hour": {
+     "psi": 0.1019,
+     "limit": 0.05,
+     "drifted": true
+    },
+    "weekday": {
+     "psi": 0.0133,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_1h": {
+     "psi": 0.0034,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "spend_1h": {
+     "psi": 0.0023,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "count_24h": {
+     "psi": 0.0816,
+     "limit": 0.1044,
+     "drifted": false
+    },
+    "spend_24h": {
+     "psi": 0.0449,
+     "limit": 0.0504,
+     "drifted": false
+    },
+    "count_7d": {
+     "psi": 0.2492,
+     "limit": 0.3209,
+     "drifted": false
+    },
+    "spend_7d": {
+     "psi": 0.1083,
+     "limit": 0.1276,
+     "drifted": false
+    },
+    "seconds_since_last": {
+     "psi": 0.0136,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "amt_vs_average": {
+     "psi": 0.0009,
+     "limit": 0.05,
+     "drifted": false
+    },
+    "score": {
+     "psi": 0.0284,
+     "limit": 0.05,
+     "drifted": false
+    }
+   },
+   "alert_rate": {
+    "value": 0.005961992299093281,
+    "low": 0.004484025658591268,
+    "high": 0.01846211226456145,
+    "unusual": false
+   },
+   "drifted": [
+    "hour"
+   ]
+  }
+ ]
+}

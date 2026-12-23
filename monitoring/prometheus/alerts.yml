@@ -1,0 +1,33 @@
+groups:
+  - name: fraud-stream
+    rules:
+      - alert: ServiceDown
+        # The API is optional, so it is left out.
+        expr: up{job=~"scorer|writer|drift"} == 0
+        for: 30s
+        annotations:
+          summary: "{{ $labels.job }} is not responding"
+
+      - alert: FallingBehind
+        expr: fraud_kafka_lag > 1000
+        for: 2m
+        annotations:
+          summary: "{{ $labels.service }} has {{ $value }} messages waiting"
+
+      - alert: Drift
+        expr: fraud_drift_psi > on (feature) fraud_drift_limit
+        annotations:
+          summary: "{{ $labels.feature }} no longer looks like training (PSI {{ $value }})"
+
+      - alert: UnusualAlertRate
+        expr: fraud_alert_rate_unusual == 1
+        annotations:
+          summary: "The share of flagged transactions is outside its normal range"
+
+      - alert: MessagesRejected
+        expr: >
+          sum(rate(fraud_transactions_total{outcome="rejected"}[5m]))
+          > 0.01 * sum(rate(fraud_transactions_total[5m]))
+        for: 1m
+        annotations:
+          summary: "More than 1% of messages are being rejected"

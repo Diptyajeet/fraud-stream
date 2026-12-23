@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files: [alerts.yml]
+
+# Compose mounts targets-docker.yml or targets-host.yml as targets.yml.
+scrape_configs:
+  - job_name: services
+    file_sd_configs: [{files: [targets.yml]}]

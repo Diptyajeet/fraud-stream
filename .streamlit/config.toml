@@ -1,0 +1,10 @@
+[server]
+# The dashboard has no login, so only this computer may open it.
+address = "127.0.0.1"
+port = 8501
+
+[client]
+toolbarMode = "minimal"  # hides the Deploy button
+
+[browser]
+gatherUsageStats = false

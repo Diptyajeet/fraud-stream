@@ -1,0 +1,9 @@
+# The Python services run on this computer, outside Docker.
+- targets: ["host.docker.internal:8100"]
+  labels: {job: scorer}
+- targets: ["host.docker.internal:8101"]
+  labels: {job: writer}
+- targets: ["host.docker.internal:8102"]
+  labels: {job: drift}
+- targets: ["host.docker.internal:8001"]
+  labels: {job: api, __metrics_path__: /metrics/}

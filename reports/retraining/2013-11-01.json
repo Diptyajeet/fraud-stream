@@ -1,0 +1,151 @@
+{
+  "data": "Kaggle kartik2112/fraud-detection (simulated)",
+  "note": "Simulates later retraining with labels from the Phase 3 test period. This is not a second test result.",
+  "as_of": "2013-11-01",
+  "periods": {
+    "train": {
+      "rows": 1350721,
+      "fraud": 7721,
+      "start": "2012-01-01 00:00:18",
+      "end": "2013-07-09 23:59:54"
+    },
+    "tune": {
+      "rows": 79438,
+      "fraud": 333,
+      "start": "2013-07-10 00:01:15",
+      "end": "2013-08-06 23:59:46"
+    },
+    "select": {
+      "rows": 78286,
+      "fraud": 349,
+      "start": "2013-08-07 00:02:31",
+      "end": "2013-09-03 23:59:23"
+    },
+    "compare": {
+      "rows": 64115,
+      "fraud": 317,
+      "start": "2013-09-04 00:00:34",
+      "end": "2013-10-01 23:59:31"
+    }
+  },
+  "current": "fraud-xgboost/1",
+  "new": "not registered",
+  "new_threshold": 0.019221121445298195,
+  "current_threshold": 0.02519611641764641,
+  "metrics": {
+    "new": {
+      "all": {
+        "rows": 64115,
+        "fraud": 317,
+        "pr_auc": 0.9659825556475038,
+        "brier": 0.0006411287364592693,
+        "at_max_fpr": {
+          "0.001": {
+            "recall": 0.9463722397476341,
+            "fpr": 0.0009874917709019092,
+            "precision": 0.8264462809917356,
+            "threshold": 0.11918720602989197
+          },
+          "0.01": {
+            "recall": 0.9936908517350158,
+            "fpr": 0.009984639016897081,
+            "precision": 0.33088235294117646,
+            "threshold": 0.004587095696479084
+          }
+        },
+        "at_threshold": {
+          "flagged": 551,
+          "recall": 0.9716088328075709,
+          "precision": 0.558983666061706,
+          "cost": 5986.88,
+          "cost_if_nothing_flagged": 185453.90999999997
+        }
+      },
+      "without_new_cards": {
+        "rows": 64059,
+        "fraud": 261,
+        "pr_auc": 0.9548436177869728,
+        "brier": 0.0006272206586718088,
+        "at_max_fpr": {
+          "0.001": {
+            "recall": 0.9386973180076629,
+            "fpr": 0.0009874917709019092,
+            "precision": 0.7954545454545454,
+            "threshold": 0.11918720602989197
+          },
+          "0.01": {
+            "recall": 0.9923371647509579,
+            "fpr": 0.009984639016897081,
+            "precision": 0.2890625,
+            "threshold": 0.004587095696479084
+          }
+        },
+        "at_threshold": {
+          "flagged": 495,
+          "recall": 0.9655172413793104,
+          "precision": 0.509090909090909,
+          "cost": 5706.88,
+          "cost_if_nothing_flagged": 142915.72999999998
+        }
+      }
+    },
+    "current": {
+      "all": {
+        "rows": 64115,
+        "fraud": 317,
+        "pr_auc": 0.9623660862818465,
+        "brier": 0.0006645864529714121,
+        "at_max_fpr": {
+          "0.001": {
+            "recall": 0.9337539432176656,
+            "fpr": 0.0009874917709019092,
+            "precision": 0.8245125348189415,
+            "threshold": 0.12363174557685855
+          },
+          "0.01": {
+            "recall": 0.9873817034700315,
+            "fpr": 0.009984639016897081,
+            "precision": 0.3294736842105263,
+            "threshold": 0.004698840901255608
+          }
+        },
+        "at_threshold": {
+          "flagged": 514,
+          "recall": 0.9716088328075709,
+          "precision": 0.5992217898832685,
+          "cost": 5707.05,
+          "cost_if_nothing_flagged": 185453.90999999997
+        }
+      },
+      "without_new_cards": {
+        "rows": 64059,
+        "fraud": 261,
+        "pr_auc": 0.95020683903857,
+        "brier": 0.0006505086245889263,
+        "at_max_fpr": {
+          "0.001": {
+            "recall": 0.9233716475095786,
+            "fpr": 0.0009874917709019092,
+            "precision": 0.7927631578947368,
+            "threshold": 0.12363174557685855
+          },
+          "0.01": {
+            "recall": 0.9846743295019157,
+            "fpr": 0.009984639016897081,
+            "precision": 0.28747203579418346,
+            "threshold": 0.004698840901255608
+          }
+        },
+        "at_threshold": {
+          "flagged": 458,
+          "recall": 0.9655172413793104,
+          "precision": 0.5502183406113537,
+          "cost": 5427.05,
+          "cost_if_nothing_flagged": 142915.72999999998
+        }
+      }
+    }
+  },
+  "win_share": 0.916,
+  "promote": false
+}
