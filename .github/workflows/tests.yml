@@ -1,4 +1,5 @@
-# Tests on a clean computer. The Kaggle data is never here, so tests that need it
+# Tests on a clean computer, then publishes the public demo if everything passed.
+# The Kaggle data is never here, so tests that need it
 # are skipped, and pytest lists them at the end.
 name: tests
 on: [push, pull_request]
@@ -54,8 +55,35 @@ jobs:
           npx playwright install --with-deps chromium
           npm run e2e
 
+      - name: Build and test the public demo
+        run: |
+          python -m demo.bundle
+          cd web
+          npm run build:demo
+          npm run e2e:demo
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        with:
+          path: web/dist-demo
+
       - name: The image builds, and explains missing data
         run: |
           docker compose build setup
           docker compose run --rm setup > setup.log 2>&1 && exit 1
           grep "MISSING DATA" setup.log
+
+  publish:
+    needs: tests
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write  # proves to GitHub Pages that this workflow sent the files
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

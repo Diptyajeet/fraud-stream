@@ -21,7 +21,8 @@ export interface AlertDetail extends Omit<Alert, "reasons"> {
 export interface Overview {
   scored: number; alerts: number; to_review: number; reviewed: number; marked_fraud: number;
   newest: string | null; last_saved: string | null; model_version: string; threshold: number;
-  redis_up: boolean; drift_status: string | null;
+  redis_up: boolean | null; // null in the demo, which has no Redis
+  drift_status: string | null;
   days: { day: string; transactions: number; alerts: number }[];
   categories: { category: string; name: string; alerts: number }[];
 }
@@ -45,13 +46,17 @@ export interface Checked {
   threshold: number;
 }
 
+/** True in the public demo, which has no server (see demo.ts). */
+export const DEMO = import.meta.env.MODE === "demo";
+
 /** Ask the API. Errors carry a sentence that can be shown to the user. */
 export async function ask(path: string, init?: RequestInit): Promise<Response> {
   let reply: Response;
   try {
-    reply = await fetch(`/api${path}`, init);
+    if (import.meta.env.MODE === "demo") reply = await (await import("./demo")).answer(path, init);
+    else reply = await fetch(`/api${path}`, init);
   } catch {
-    throw new Error("The server is not answering. Is it running?");
+    throw new Error(DEMO ? "The demo files could not be loaded. Check your connection." : "The server is not answering. Is it running?");
   }
   if (!reply.ok) {
     const body = await reply.json().catch(() => null);
@@ -64,6 +69,15 @@ export const post = async <T>(path: string, body: unknown): Promise<T> =>
   (await ask(path, {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   })).json();
+
+/** Ask for a file and save it. */
+export async function download(path: string, name: string, init?: RequestInit): Promise<void> {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(await (await ask(path, init)).blob());
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
 
 export const money = (value: number) =>
   value.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });

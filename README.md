@@ -1,12 +1,16 @@
 # fraud-stream
 
 [![tests](https://github.com/Diptyajeet/fraud-stream/actions/workflows/tests.yml/badge.svg)](https://github.com/Diptyajeet/fraud-stream/actions/workflows/tests.yml)
+[![Live demo](https://img.shields.io/badge/live_demo-open-1b64be)](https://diptyajeet.github.io/fraud-stream/)
 ![Python 3.14](https://img.shields.io/badge/python-3.14-blue)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 **A real-time fraud detection system that runs on one laptop.** It scores card
 transactions as they arrive, explains each one it flags, and warns when the data starts
 to look different from what the model learned.
+
+**[Open the live demo](https://diptyajeet.github.io/fraud-stream/)**: nothing to install, works on phones. It shows a saved week
+of transactions, and the real model runs inside your browser.
 
 > **This uses simulated data** (Kaggle
 > [`kartik2112/fraud-detection`](https://www.kaggle.com/datasets/kartik2112/fraud-detection)).
@@ -71,6 +75,10 @@ and Grafana shows them.
 
 It works on phones, in light and dark mode, and from the keyboard. Uploaded files are not
 stored and never change card history.
+
+The [live demo](https://diptyajeet.github.io/fraud-stream/) is the same website without a
+server: a saved week instead of a live stream, and your reviews and files stay in your
+browser. [How it works](docs/phase10.md)
 
 Three design choices matter most:
 
@@ -225,6 +233,7 @@ not fully independent. [Details](docs/phase6.md)
 | Model and explanations | XGBoost, scikit-learn, SHAP, pandas, MLflow |
 | Streaming and storage | Kafka, Redis, PostgreSQL |
 | Website | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Recharts |
+| Public demo | Pyodide, GitHub Pages |
 | API | FastAPI |
 | Monitoring | Prometheus, Grafana |
 | Packaging and tests | Docker Compose, pytest, Vitest, Playwright, GitHub Actions |
@@ -237,6 +246,7 @@ not fully independent. [Details](docs/phase6.md)
 | [`training/`](training) | Time-based split, training, evaluation, retraining, rollback |
 | [`streaming/`](streaming) | Producer, scorer and database writer |
 | [`web/`](web) | The website |
+| [`demo/`](demo) | The public demo: saved week, model, and the code that runs in the browser |
 | [`api/`](api) | Serves the website and scores transactions over HTTP |
 | [`dashboard/`](dashboard) | Database queries behind the website |
 | [`monitoring/`](monitoring) | Drift checks, alert rules, Grafana dashboard |
@@ -264,6 +274,8 @@ environment active:
 | `npm run dev` | Open the site at http://127.0.0.1:5173 and reload it on each change (needs `python -m api.main` running) |
 | `npm run build` | Build the files that the API serves |
 | `npm test` | Unit tests |
+| `npm run build:demo` | Build the public demo (run `python -m demo.bundle` from the project folder first) |
+| `npm run e2e:demo` | Test the public demo in a real browser |
 | `npm run e2e` | Tests in a real browser, on a temporary database. Uses Edge, so on macOS or Linux run `npx playwright install chromium` and set `CI=1` |
 
 Tests that need the Kaggle data are listed as skipped until you have built it:
@@ -276,6 +288,7 @@ Tests that need the Kaggle data are listed as skipped until you have built it:
 | `python -m training.retrain --as-of 2013-11-01` | Train a new model and use it only if it is better |
 | `python -m training.rollback` | Go back to the previous model |
 | `python -m benchmarks.run` | Load test and plots (about 12 minutes) |
+| `python -m demo.snapshot` | Save the current model and scored week for the public demo. Its output is public |
 
 The test set has been used, so `training.final_test` refuses to run again.
 
@@ -290,7 +303,8 @@ Each one explains the decisions, the results and what went wrong.
 [6. Monitoring and drift](docs/phase6.md) ·
 [7. Retraining and benchmarks](docs/phase7.md) ·
 [8. Packaging](docs/phase8.md) ·
-[9. Website](docs/phase9.md)
+[9. Website](docs/phase9.md) ·
+[10. Public demo](docs/phase10.md)
 
 ## Licence
 The code is under the [MIT licence](LICENSE). The Kaggle dataset is not included and has

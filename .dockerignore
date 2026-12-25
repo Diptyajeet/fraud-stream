@@ -14,6 +14,8 @@
 benchmarks/results
 web/node_modules
 web/dist
+web/dist-demo
+web/public-demo
 web/e2e
 web/test-results
 web/playwright-report

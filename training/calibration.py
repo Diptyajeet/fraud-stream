@@ -2,8 +2,6 @@
 
 import numpy as np
 import pandas as pd
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import log_loss
 
 BINS = [0, 0.001, 0.01, 0.05, 0.1, 0.3, 0.5, 0.7, 0.9, 1.0]
 MIN_IMPROVEMENT = 0.01  # correct only if log loss falls by at least 1%
@@ -34,6 +32,8 @@ class Calibrator:
 
     @classmethod
     def fit(cls, y_true, scores) -> "Calibrator":
+        from sklearn.linear_model import LogisticRegression  # not needed for scoring
+
         model = LogisticRegression(alpha=1e-6).fit(_logit(scores).reshape(-1, 1), y_true)
         slope = float(model.coef_[0, 0])
         if slope <= 0:
@@ -49,6 +49,8 @@ def choose_calibrator(y_true, scores) -> tuple[Calibrator, dict]:
 
     Rows must be in time order. A useful correction is refitted on all rows.
     """
+    from sklearn.metrics import log_loss
+
     y, s = np.asarray(y_true), np.asarray(scores, dtype=float)
     half = len(y) // 2
     trial = Calibrator.fit(y[:half], s[:half])

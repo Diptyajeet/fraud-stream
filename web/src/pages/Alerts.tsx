@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useDeferredValue, useEffect, useRef, useState } from "react";
-import { count, FORMATS, get, money, percent, post, when, type AlertDetail, type AlertPage, type Verdict } from "../api";
-import { Button, Effects, Heading, Loading, Problem, ScoreMeter, Tabs, useCategories } from "../ui";
+import { count, get, money, percent, post, when, type AlertDetail, type AlertPage, type Verdict } from "../api";
+import { Button, Downloads, Effects, Heading, Loading, Problem, ScoreMeter, Tabs, useCategories } from "../ui";
 
 type Show = "to_review" | "reviewed" | "all";
 const NAMES = { fraud: "Fraud", not_fraud: "Not fraud", cleared: "Undone" };
@@ -75,7 +75,7 @@ export default function Alerts({ openId }: { openId: string }) {
   return (
     <>
       <div className={openId ? "hidden lg:block" : ""}>
-        <Heading title="Alerts" side={<Download query={query} />}>
+        <Heading title="Alerts" side={<Downloads label="Download" name="alerts" file={(f) => [`/alerts/export?${query}&format=${f}`]} />}>
           Transactions the model flagged. A flag is a reason to look, not proof of fraud.
         </Heading>
         <div className="mb-4 flex flex-wrap gap-2">
@@ -162,17 +162,6 @@ export default function Alerts({ openId }: { openId: string }) {
 const Key = ({ children }: { children: string }) => (
   <kbd className="rounded border border-line bg-surface px-1.5 font-sans text-xs">{children}</kbd>
 );
-
-function Download({ query }: { query: string }) {
-  return (
-    <p className="flex items-center gap-3 text-sm text-muted">
-      Download
-      {Object.entries(FORMATS).map(([format, name]) => (
-        <a key={format} href={`/api/alerts/export?${query}&format=${format}`} download className="text-accent hover:underline">{name}</a>
-      ))}
-    </p>
-  );
-}
 
 function Detail({ id, decide, busy }: { id: string; decide: (v: Verdict) => void; busy: boolean }) {
   const { data, error, refetch } = useQuery({

@@ -1,7 +1,7 @@
 // Small pieces shared by the pages.
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { get, percent, type Effect } from "./api";
+import { download, FORMATS, get, percent, type Effect } from "./api";
 
 export function Heading({ title, children, side }: { title: string; children: ReactNode; side?: ReactNode }) {
   return (
@@ -41,6 +41,22 @@ export function Tabs<T extends string>({ label, value, options, onChange }: {
         </button>
       ))}
     </div>
+  );
+}
+
+/** "Download CSV JSON Excel". `file` gives the request for one format. */
+export function Downloads({ label, name, file }: { label: string; name: string; file: (format: string) => [string, RequestInit?] }) {
+  const save = useMutation({
+    mutationFn: (format: string) => { const [path, init] = file(format); return download(path, `${name}.${format}`, init); },
+  });
+  return (
+    <span className="inline-flex flex-wrap items-center gap-3 text-sm text-muted">
+      {label}
+      {Object.entries(FORMATS).map(([format, title]) => (
+        <button key={format} type="button" disabled={save.isPending} className="text-accent hover:underline disabled:opacity-50" onClick={() => save.mutate(format)}>{title}</button>
+      ))}
+      {save.error && <span role="alert" className="text-danger">{save.error.message}</span>}
+    </span>
   );
 }
 

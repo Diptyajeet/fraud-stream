@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { count, get, percent, when, type Overview as Data } from "../api";
+import { count, DEMO, get, percent, when, type Overview as Data } from "../api";
 import { capital, Heading, Loading, Problem } from "../ui";
 
 const START = [
@@ -15,7 +15,7 @@ export default function Overview() {
   });
   return (
     <>
-      <Heading title="Overview">What the system has scored so far. This page updates by itself.</Heading>
+      <Heading title="Overview">{DEMO ? "One week of transactions, scored by the real system and saved for this demo." : "What the system has scored so far. This page updates by itself."}</Heading>
       <ul className="mb-10 grid gap-3 sm:grid-cols-3">
         {START.map(([href, name, text]) => (
           <li key={href}>
@@ -93,7 +93,7 @@ function Content({ data }: { data: Data }) {
       <section className="mt-10">
         <h2 className="mb-3 font-medium">System health</h2>
         <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-          <Health name="Card history (Redis)" ok={data.redis_up} text={data.redis_up ? "Connected" : "Not reachable"} />
+          {data.redis_up !== null && <Health name="Card history (Redis)" ok={data.redis_up} text={data.redis_up ? "Connected" : "Not reachable"} />}
           <Health name="Data drift" ok={data.drift_status === "normal"} text={data.drift_status ? capital(data.drift_status) : "Not checked yet"} />
           <Health name="Model" ok text={data.model_version} />
           <Health name="Flags from a score of" ok text={percent(data.threshold)} />

@@ -8,6 +8,7 @@ const desktop = { ...devices["Desktop Chrome"], channel };
 
 export default defineConfig({
   testDir: "e2e",
+  testIgnore: "demo.spec.ts", // needs playwright.demo.config.ts
   workers: 1, // the tests share one database
   forbidOnly: !!process.env.CI,
   timeout: 20_000,

@@ -12,3 +12,5 @@ node_modules/
 web/dist/
 web/test-results/
 web/playwright-report/
+web/dist-demo/
+web/public-demo/

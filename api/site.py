@@ -13,13 +13,11 @@ from pydantic import BaseModel, Field
 from redis import RedisError
 from starlette.concurrency import run_in_threadpool
 
-from api import examples, files
+from api import examples, files, scoring
 from dashboard import data
-from features.wording import CATEGORIES, describe, title
+from features.wording import CATEGORIES, title
 from streaming.config import postgres_dsn
 from streaming.database import connect
-from streaming.messages import Transaction
-from streaming.scorer import Scorer
 
 router = APIRouter(prefix="/api")
 PAGE_SIZE = 20
@@ -78,13 +76,6 @@ class Try(BaseModel):
     recent_count: int = Field(ge=0, le=50)
     recent_amount: float = Field(gt=0, le=100_000)
     recent_hours: int = Field(ge=1, le=48)
-
-
-def explain(scorer: Scorer, features: dict) -> list[dict]:
-    return [
-        e | {"title": title(e["feature"]), "text": describe(e["feature"], features[e["feature"]])}
-        for e in scorer.effects(features)
-    ]
 
 
 @router.get("/overview")
@@ -148,10 +139,7 @@ def alert(request: Request, trans_num: str) -> dict:
     reasons = found.pop("reasons") or []
     # Only the model that gave the score can explain it in full.
     full = found["model_version"] == scorer.model_version
-    found["effects"] = explain(scorer, features) if full else [
-        r | {"title": title(r["feature"]), "text": describe(r["feature"], features[r["feature"]])}
-        for r in reasons
-    ]
+    found["effects"] = scoring.explain(scorer.effects(features) if full else reasons, features)
     found["all_effects"] = full
     return found
 
@@ -193,23 +181,7 @@ def example_list() -> list[dict]:
 
 @router.post("/try")
 def try_one(request: Request, body: Try) -> dict:
-    scorer, when = request.app.state.scorer, examples.to_time(body.weekday, body.hour)
-    tx = Transaction("try", when, "0" * 32, body.category, body.amount)
-    result = scorer.score_with(tx, examples.build_history(when, body.model_dump()))
-    return {
-        "score": result["score"], "flagged": result["flagged"], "threshold": result["threshold"],
-        "effects": explain(scorer, result["features"]),
-    }
-
-
-class Forget:
-    """A store that remembers nothing, so a file cannot touch real card history."""
-
-    def load(self, cards, ids):
-        return {}, {}
-
-    def save(self, histories, results):
-        pass
+    return scoring.try_one(request.app.state.scorer, body.model_dump())
 
 
 async def read_body(request: Request) -> bytes:
@@ -229,34 +201,14 @@ async def check_file(request: Request, format: Format, save_as: Format | None = 
     return await run_in_threadpool(score_file, request.app.state.scorer, body, format, save_as)
 
 
-def score_file(live: Scorer, body: bytes, file_format: str, save_as: str | None):
+def score_file(scorer, body: bytes, file_format: str, save_as: str | None):
     try:
-        transactions, problems = files.to_transactions(files.read_rows(body, file_format))
+        result = scoring.score_file(scorer, body, file_format)
     except files.BadFile as error:
         raise HTTPException(422, str(error)) from None
-    # The same code as the stream, so cards in the file build up history in time order.
-    scorer = Scorer(live.model, live.model_version, Forget(), live.explainer)
-    first = {}
-    for tx in transactions:
-        first.setdefault(tx.card, tx.trans_num)
-    rows = [
-        {
-            "row": int(r["trans_num"]),
-            "time": datetime.fromtimestamp(r["unix_time"], UTC),
-            "category": r["category"], "amount": r["amt"], "score": r["score"],
-            "flagged": r["flagged"], "first_on_card": first[r["card"]] == r["trans_num"],
-            "reasons": [
-                describe(x["feature"], r["features"][x["feature"]]) for x in r["reasons"] or []
-            ],
-        }
-        for r in scorer.process(transactions).results
-    ]
-    rows.sort(key=lambda r: r["row"])
     if save_as:
-        rows = [r | {"time": f"{r['time']:%Y-%m-%d %H:%M:%S}"} for r in rows]
-        columns = ["row", "time", "category", "amount", "score", "flagged", "reasons"]
-        return download(files.write_rows(rows, columns, save_as), "scored", save_as)
-    return {"rows": rows, "problems": problems, "threshold": float(live.model.threshold)}
+        return download(scoring.results_file(result["rows"], save_as), "scored", save_as)
+    return result
 
 
 @router.get("/sample")

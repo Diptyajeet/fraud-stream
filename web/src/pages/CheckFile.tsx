@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useRef, useState } from "react";
-import { ask, count, FORMATS, money, percent, when, type Checked, type Format } from "../api";
-import { Button, Flag, Heading, Problem, Tabs, useCategories } from "../ui";
+import { ask, count, DEMO, FORMATS, money, percent, when, type Checked, type Format } from "../api";
+import { Button, Downloads, Flag, Heading, Problem, Tabs, useCategories } from "../ui";
 
 const STEP = 100;
 const formatOf = (file: File) => file.name.split(".").pop()!.toLowerCase() as Format;
@@ -25,7 +25,7 @@ export default function CheckFile() {
 
   return (
     <>
-      <Heading title="Check a file">Score many transactions at once. The file is read, scored and forgotten.</Heading>
+      <Heading title="Check a file">Score many transactions at once. {DEMO ? "The file never leaves your computer." : "The file is read, scored and forgotten."}</Heading>
       <div
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); start(e.dataTransfer.files[0]); }}
@@ -52,7 +52,7 @@ export default function CheckFile() {
               <tr key={name} className="border-t border-line align-top"><th scope="row" className="py-2 pr-6 text-left font-medium">{name}</th><td className="py-2 text-muted">{text}</td></tr>
             ))}
           </tbody></table>
-          <p>Download the sample: {Object.entries(FORMATS).map(([f, name]) => <a key={f} href={`/api/sample?format=${f}`} download className="mr-3 text-accent hover:underline">{name}</a>)}</p>
+          <p><Downloads label="Download the sample" name="sample" file={(f) => [`/sample?format=${f}`]} /></p>
         </div>
       </details>
 
@@ -70,16 +70,6 @@ function Results({ data, file }: { data: Checked; file: File }) {
   const [limit, setLimit] = useState(STEP);
   const categories = useCategories();
   const rows = show === "flagged" ? flagged : data.rows;
-  const save = useMutation({
-    mutationFn: async (format: Format) => {
-      const reply = await ask(`/check?format=${formatOf(file)}&save_as=${format}`, { method: "POST", body: file });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(await reply.blob());
-      link.download = `scored.${format}`;
-      link.click();
-      URL.revokeObjectURL(link.href);
-    },
-  });
   const isNew = flagged.some((r) => r.first_on_card);
   return (
     <section className="enter">
@@ -96,11 +86,8 @@ function Results({ data, file }: { data: Checked; file: File }) {
         <>
           <div className="my-4 flex flex-wrap items-center justify-between gap-3">
             <Tabs label="Show" value={show} onChange={(v) => { setShow(v); setLimit(STEP); }} options={[["flagged", "Flagged"], ["all", "All"]]} />
-            <p className="flex items-center gap-3 text-sm text-muted">Download results
-              {Object.entries(FORMATS).map(([f, name]) => <button key={f} type="button" disabled={save.isPending} className="text-accent hover:underline" onClick={() => save.mutate(f as Format)}>{name}</button>)}
-            </p>
+            <Downloads label="Download results" name="scored" file={(f) => [`/check?format=${formatOf(file)}&save_as=${f}`, { method: "POST", body: file }]} />
           </div>
-          {save.error && <Problem error={save.error} />}
           <div className="panel overflow-x-auto">
             <table className="w-full min-w-2xl text-sm">
               <thead className="text-left text-muted"><tr>{["Row", "Result", "Score", "Amount", "Type", "Time", "Main reasons"].map((h) => <th key={h} className="px-4 py-3 font-normal">{h}</th>)}</tr></thead>

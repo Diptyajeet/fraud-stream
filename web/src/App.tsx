@@ -1,4 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { DEMO } from "./api";
+import { useModelLoading } from "./loading";
 import Alerts from "./pages/Alerts";
 import CheckFile from "./pages/CheckFile";
 import Learn from "./pages/Learn";
@@ -45,6 +47,7 @@ export default function App() {
   const [id, ...rest] = hash.split("/");
   const current = PAGES.find((p) => p.id === id) ?? PAGES[0];
   const { dark, toggle } = useTheme();
+  const modelLoading = useModelLoading();
   const [tour, setTour] = useState(() => !localStorage.getItem("tour-seen"));
   useEffect(() => {
     document.title = `${current.name} · fraud-stream`;
@@ -55,7 +58,7 @@ export default function App() {
     <div className="mx-auto flex min-h-dvh max-w-7xl md:gap-10 md:px-8">
       <aside className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface md:sticky md:top-0 md:h-dvh md:w-48 md:shrink-0 md:border-0 md:bg-transparent md:py-10">
         <a href="#/" className="mb-10 hidden items-center gap-2 px-3 font-semibold tracking-tight md:flex">
-          <img src="/icon.svg" alt="" className="size-6" /> fraud-stream
+          <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="size-6" /> fraud-stream
         </a>
         <nav aria-label="Pages" className="grid grid-cols-6 md:block md:space-y-1">
           {PAGES.map((p) => (
@@ -75,10 +78,20 @@ export default function App() {
 
       <div className="min-w-0 flex-1 px-4 pt-5 pb-28 md:px-0 md:py-10">
         <div className="mb-6 flex items-center justify-between gap-3 text-sm text-muted md:mb-8">
-          <p><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-mark" />Simulated data. No real people or payments.</p>
+          <p><span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-mark" />Simulated data. No real people or payments.
+            {DEMO && <> Public demo: a saved week, not a live stream. Your reviews stay in this browser. <a href="https://github.com/Diptyajeet/fraud-stream" className="text-accent hover:underline">Code on GitHub</a></>}
+          </p>
           <button type="button" className="shrink-0 md:hidden" onClick={toggle}>{dark ? "Light" : "Dark"}</button>
         </div>
         <main key={current.id} className="enter">{current.page(decodeURIComponent(rest.join("/")))}</main>
+      </div>
+      <div role="status" className="fixed inset-x-4 bottom-24 z-20 mx-auto max-w-md md:bottom-8">
+        {modelLoading && (
+          <p className="enter rounded-xl bg-ink px-5 py-3 text-sm text-page shadow-xl">
+            <strong className="font-semibold">{modelLoading}</strong> The real model runs in your browser. The first time, this
+            downloads about 15 MB.
+          </p>
+        )}
       </div>
       {tour && <Tour close={() => { localStorage.setItem("tour-seen", "yes"); setTour(false); }} />}
     </div>

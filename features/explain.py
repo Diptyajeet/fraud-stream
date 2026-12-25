@@ -6,18 +6,25 @@ They describe what the model reacted to, not what caused a fraud.
 
 import numpy as np
 import pandas as pd
-import shap
 
 TOP = 3
 
 
 class Explainer:
-    """Explains a CalibratedModel whose last step is a tree model."""
+    """Explains a CalibratedModel whose last step is a tree model.
 
-    def __init__(self, model):
+    `trees` calculates the SHAP values. The public demo passes its own, because the
+    shap library cannot run in a browser.
+    """
+
+    def __init__(self, model, trees=None):
+        if trees is None:
+            import shap
+
+            trees = shap.TreeExplainer(model.model["model"])
         self.encoder = model.model["encode"]
         self.calibrator = model.calibrator
-        self.trees = shap.TreeExplainer(model.model["model"])
+        self.trees = trees
         # "keep__hour" -> "hour", and every "one_hot__category_..." -> "category".
         self.sources = [
             "category" if name.startswith("one_hot__category_") else name.removeprefix("keep__")
